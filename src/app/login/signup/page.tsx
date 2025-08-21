@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link";
-import {useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { createClient } from '@/utils/supabase/client'
 
 
 export default function SignUp() {
@@ -12,16 +13,30 @@ export default function SignUp() {
 
     const [signUpError, setSignUpError] = useState("")
 
-    const handleSignUp = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        
+
         // Check for user already existed
         // Add supabase auth or firebase auth for project
-        if (userPassword != userPasswordConfirm) {
-            setSignUpError("Password Does Not Match")
-            alert("Password Does Not Match")   
-        } else {
+
+        if (userPassword !== userPasswordConfirm) {
+            setSignUpError("Passwords do not match");
+            return;
         }
+
+        const supabase = createClient()
+
+        const { error } = await supabase.auth.signUp({
+            email: userEmail,
+            password: userPassword,
+        });
+        
+        if (error) {
+            setSignUpError(error.message);
+        } else {
+            alert("Sign up successful!")
+        }
+
     }
 
     return (
@@ -52,14 +67,19 @@ export default function SignUp() {
                     </div>
                     <div>
                         <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">Confirm Password</label>
-                        <input 
+                        <input
                             className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-400"
                             type="password" id="confirmPassword" name="confirmPassword" required
                             value={userPasswordConfirm}
                             onChange={(e) => setUserPasswordConfirm(e.target.value)}
                         />
                     </div>
-                    <button type="submit" className="w-full bg-stone-700 text-white py-2 rounded-md hover:bg-stone-800 transition-colors font-semibold">Sign Up</button>
+
+                    {signUpError && <p>{signUpError}</p>}
+                    <button
+                        className="w-full bg-stone-700 text-white py-2 rounded-md hover:bg-stone-800 transition-colors font-semibold"
+                        type="submit"
+                    >Sign Up</button>
                 </form>
 
 
