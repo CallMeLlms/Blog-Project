@@ -6,9 +6,15 @@ export default function Home() {
     <div className="h-screen w-screen bg-stone-300">
       <NavBar />
       {/* CARD DISPLAY */}
-      <section>
+      
+      {/* Do we need to create  */}
+      <section className="Hero">
         
         <CardDisplay />
+      </section>
+      
+      <section className="Idk">
+
       </section>
     </div>
   );
