@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from '@/utils/supabase/client'
-
+import { useRouter } from "next/navigation";
 
 export default function SignUp() {
 
+    const router = useRouter();
     const [userEmail, setUserEmail] = useState("");
     const [userPassword, setUserPassword] = useState("");
     const [userPasswordConfirm, setUserPasswordConfirm] = useState("");
@@ -34,15 +35,25 @@ export default function SignUp() {
         if (error) {
             setSignUpError(error.message);
         } else {
-            alert("Sign up successful!")
+            alert("Sign up correct")
+            
+            setTimeout(() => {
+                router.push('/login/signin')
+            }, 1000);
         }
-
     }
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-stone-200">
             <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
                 <h2 className="text-2xl font-bold mb-6 text-center">Sign Up</h2>
+
+                {/* Error message display */}
+                {signUpError && (
+                  <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">
+                    {signUpError}
+                  </div>
+                )}
 
                 <form className="space-y-5"
                     onSubmit={handleSignUp}
@@ -75,7 +86,6 @@ export default function SignUp() {
                         />
                     </div>
 
-                    {signUpError && <p>{signUpError}</p>}
                     <button
                         className="w-full bg-stone-700 text-white py-2 rounded-md hover:bg-stone-800 transition-colors font-semibold"
                         type="submit"

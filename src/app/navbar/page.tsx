@@ -6,6 +6,7 @@ export default function NavBar () {
         {name: "Blogs", href: "../blogs" },
     ];
 
+    // TODO L4TER
     return (
         <nav className="bg-stone-700 w-full h-16 flex items-center px-6 shadow-md">
             {/* Logo/Brand */}

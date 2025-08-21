@@ -1,12 +1,16 @@
 "use client"
 import { createClient } from "@/utils/supabase/client"
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 
 export default function SignIn() {
 
+    const router = useRouter();
+
     const [userEmail, setUserEmail] = useState("");
     const [userPassword, setUserPassword] = useState("");
+    const [signInError, setsignInError] = useState("");
 
     const handleSubmit = async(e : React.FormEvent) => {
         e.preventDefault();
@@ -19,14 +23,24 @@ export default function SignIn() {
         });
         
         if (error) {
-            alert(error.message)
-        } 
+            setsignInError(error.message || "An error occurred during sign in.");
+        } else {
+            setsignInError("");
+            router.push('/')
+        }
 
     }
+    
     return (
         <div className="min-h-screen flex items-center justify-center bg-stone-200">
             <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
                 <h2 className="text-2xl font-bold mb-6 text-center">Sign In</h2>
+                {/* Error message display */}
+                {signInError && (
+                  <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">
+                    {signInError}
+                  </div>
+                )}
                 <form className="space-y-5" onSubmit={handleSubmit}>
                     <div>
                         <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
@@ -53,3 +67,5 @@ export default function SignIn() {
         </div>
     )
 }
+
+ 
