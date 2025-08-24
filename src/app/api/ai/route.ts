@@ -22,7 +22,7 @@ export async function POST(req: Request) {
         Instructions:
         ${prompt.blogInstructions}
 
-        Please follow the instructions above as closely as possible.
+        Please follow the instructions above as closely as possible. Make it into medium paragraph blog more than 100 words not less than 300
     `;
 
     try {

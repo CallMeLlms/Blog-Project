@@ -83,7 +83,7 @@ export default function Blogs() {
             />
             <div className="bg-stone-200 min-h-screen w-full flex justify-center items-center">
                 <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-2xl">
-                    <h1 className="text-3xl font-bold text-center mb-6 text-stone-800">Create a New Blog</h1>
+                    <h1 className="text-3xl font-bold text-center mb-6 text-stone-800">Generate your blog</h1>
                     <form className="space-y-6"
                         onSubmit={handlePrompt}
 
