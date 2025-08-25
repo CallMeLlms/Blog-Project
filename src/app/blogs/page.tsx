@@ -1,15 +1,65 @@
+"use client"
 
+import { useState } from "react"
+import NavBar from "../navbar/page"
+import ModalGenerate from "../component/ModalGenerate";
+import { ArrowRight } from 'lucide-react';
+import { X } from 'lucide-react';
+import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
+{/*
+    TODO
+    
+    ENHANCE WITH AI BTN,
+    Add Text Area format
+
+    Add a fuction where it can add H1 document or p
+    Add Restriction
+
+    Modal Display to popup when generating a blog, with confirm btn.
+    
+    This ia a blog idea maker!!
+
+*/}
+
+{/* AI input field instructions */ }
 
 // CREATE BLOGS MANY COMPONENTS????
 export default function Blogs() {
     const [blogTitle, setBlogTitle] = useState("");
-    const [blogContent, setBlogContent] = useState("");
-    const [aiBlogInstructions, setAiBlogInstructions] = useState("");
-    
+
     const [displayModal, setDisplayModal] = useState(false);
 
     const [generateRespond, setGenerateRespond] = useState<string | null>(null);
 
+    const [filterCategory, setFilterCategory] = useState(["General", "Techy", "Business", "Emotional",]);
+
+    const [categoryItems, setCategoryItems] = useState<string[]>([]);
+
+
+    // NEXT STEP PAGE LOGIC
+    const [nextStep, setNextStep] = useState(false);
+
+    // Return instructions
+    const [aiInstructions, setAiBlogInstructions] = useState("");
+
+    const [blogAdditionalContent, setBlogAdditionalContent] = useState("");
+
+
+    const handleNextStep = (e: React.MouseEvent) => {
+        setNextStep(true);
+    }
+
+    const handleCategory = (index: number) => {
+        const category = filterCategory[index];
+        setCategoryItems(prev => [...prev, category])
+        setFilterCategory(prev => prev.filter((_, i) => i !== index));
+    };
+
+    const handleRemoveCategory = (index: number) => {
+        const category = categoryItems[index];
+        setFilterCategory(prev => [...prev, category])
+        setCategoryItems(prev => prev.filter((_, i) => i !== index))
+    }
 
     const handlePrompt = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -23,8 +73,9 @@ export default function Blogs() {
                 body: JSON.stringify({
                     prompt: {
                         title: blogTitle,
-                        content: blogContent,
-                        blogInstructions: aiBlogInstructions
+                        content: categoryItems,
+                        additionalBlogContent: blogAdditionalContent,
+                        aiInstructions: aiInstructions,
                     }
                 })
             });
@@ -46,13 +97,136 @@ export default function Blogs() {
 
 
     return (
-        <>
-            <section className="Blogs bg-stone-200 h-screen w-screen">
-                <p>Blogs Section</p>
+        <section className="relative">
 
-                {/* Input section lmao */}
+            <div className="sticky">
+                <NavBar />
+            </div>
 
-            </section>
-        </>
+            <ModalGenerate
+                aiRespond={generateRespond}
+                isOpen={displayModal}
+                onClose={() => setDisplayModal(false)}
+            />
+
+            <div className="bg-stone-200 min-h-screen w-full flex justify-center items-center">
+                <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-2xl">
+                    <h1 className="text-3xl font-bold text-center mb-6 text-stone-800">Generate your blog</h1>
+
+                    {nextStep ? (<>
+                        <AdditionalBlogSteps
+                            nextStep={nextStep}
+                            setNextStep={setNextStep}
+                            aiInstructions={aiInstructions}
+                            setAiBlogInstructions={setAiBlogInstructions}
+                            blogAdditionalContent={blogAdditionalContent}
+                            setBlogAdditionalContent={setBlogAdditionalContent} 
+                            handlePrompt={handlePrompt}
+                            /></>) : (<>
+
+                                <form className="space-y-6"
+                                    onSubmit={handlePrompt}
+
+                                >
+                                    <div>
+                                        <label htmlFor="title" className="block text-sm font-medium text-stone-700 mb-2">
+                                            Blog Title
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="title"
+                                            name="title"
+                                            placeholder="Enter your blog title"
+                                            className="w-full px-4 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500 transition-all duration-300"
+                                            value={blogTitle}
+                                            onChange={(e) => setBlogTitle(e.target.value)}
+                                        />
+                                    </div>
+
+
+                                    {/* category content */}
+
+
+
+                                    <label htmlFor="title" className="block text-sm font-medium text-stone-700 mb-2">
+                                        Blog filter
+                                    </label>
+                                    <div
+                                        className="flex w-full flex-wrap"
+                                    >
+
+                                        {filterCategory.map((item, index) => (
+                                            // append to the second push and pop lmao
+                                            <div className="inline-block" key={index}>
+                                                <div
+                                                    className="flex items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-sm sm:text-base md:text-lg lg:text-xl transition-all"
+                                                    key={index}
+                                                    onClick={() => handleCategory(index)}
+                                                >
+                                                    <p className="px-1 sm:px-2">
+                                                        {item}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Drop area */}
+
+                                    <div
+                                        className="w-full min-h-[48px] border-dashed border-2 rounded-xl border-neutral-200 p-1 sm:p-2 md:p-4 flex flex-wrap gap-2 mt-2"
+                                    >
+
+
+                                        {categoryItems.map((item, index) => (
+                                            <div
+                                                className="inline-block"
+                                                key={index}
+                                            >
+                                                <div className="flex cursor-pointer items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-base sm:text-lg md:text-xl transition-all">
+                                                    <p className="">
+                                                        {item}
+                                                    </p>
+
+                                                    <button
+                                                        className="ml-2 text-black hover:bg-black hover:text-white rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-150 text-base sm:text-lg md:text-xl"
+                                                        aria-label="Remove"
+                                                        type="button"
+                                                        onClick={() => handleRemoveCategory(index)}
+                                                    >
+                                                        <X size={16} />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div className="flex w-full justify-end mt-2">
+                                        {/* TODO TARNSITION INTO ENHANCEMENT SECTION */}
+                                        <button
+                                            type="button"
+                                            className="bg-stone-800 text-white px-2 py-2 rounded-md hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 transition-all duration-300
+                                    flex self-center
+                                    "
+                                            onClick={(e) => {
+                                                handleNextStep(e)
+                                            }}
+                                        >
+                                            Next
+                                            <div className="">
+                                                <ArrowRight color="white" size={24} />
+                                            </div>
+                                        </button>
+                                    </div>
+                                </form>
+
+
+                            </>)}
+
+                    {/* {generateRespond && <><p>{generateRespond}</p></>} */}
+
+                </div>
+            </div>
+        </section>
     )
 }

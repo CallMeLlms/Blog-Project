@@ -7,9 +7,25 @@ type modalTypes = {
 }
 
 
+
+ /* 
+    boxX < targetWidth || meaning if the box is less than targetWidth is not propbably inside
+    
+    && boxX + boxWidth > 0 || boxX plus bodWith eg 50 + 50 = 100, is less than 0  
+    
+    && boxY < targetHeight  || box Y less thatn targetHeight 
+    
+    && boxY + boxHeight > 0     || box Y less thatn targetHeight
+
+    questions why does it chekc if its less than zero??
+ */
+
+
+
+
 export default function ModalGenerate({ aiRespond, isOpen, onClose }: modalTypes ) {
     // Prevent background scrolling when modal is open
-   
+    
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden";
@@ -19,16 +35,16 @@ export default function ModalGenerate({ aiRespond, isOpen, onClose }: modalTypes
         return () => {
             document.body.style.overflow = "";
         };
-
     }, [isOpen]);
 
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(8,8,8,0.13)] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(8,8,8,0.13)]">
 
             {/* Height auto */}
-            <div className="bg-white rounded-lg shadow-lg p-8 max-w-4xl w-full relative max-w-4xl overflow-y-auto">
+            {/* FORMAT AI RESPOND */}
+            <div className="bg-white rounded-lg shadow-lg p-8 max-w-4xl w-full relative max-w-4xl h-[50%] overflow-y-auto">
                 <h2 className="text-xl font-bold mb-4">AI Generated Blog Output</h2>
                 <div className="mb-6 whitespace-pre-wrap break-words">
                     {aiRespond || "Generating..."}

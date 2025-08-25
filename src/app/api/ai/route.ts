@@ -19,6 +19,9 @@ export async function POST(req: Request) {
         Content: 
         ${prompt.content}
 
+        AdditionalBlogContent: 
+        ${prompt.additionalBlogContent}
+
         Instructions:
         ${prompt.blogInstructions}
 
