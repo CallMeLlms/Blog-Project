@@ -27,7 +27,7 @@ import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
 export default function Blogs() {
     const [blogTitle, setBlogTitle] = useState("");
 
-    const [displayModal, setDisplayModal] = useState(true);
+    const [displayModal, setDisplayModal] = useState(false);
 
     const [generateRespond, setGenerateRespond] = useState<string | null>(null);
 
@@ -100,7 +100,7 @@ export default function Blogs() {
     return (
         <section className="relative">
 
-            <div className="sticky">
+            <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-4xl">
                 <NavBar />
             </div>
 
@@ -110,7 +110,7 @@ export default function Blogs() {
                 onClose={() => setDisplayModal(false)}
             />
 
-            <div className="bg-stone-200 min-h-screen w-full flex justify-center items-center">
+            <div className="bg-[rgb(61,61,61)] min-h-screen w-full flex justify-center items-center">
                 <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-2xl">
                     <h1 className="text-3xl font-bold text-center mb-6 text-stone-800">Generate your blog</h1>
 
@@ -129,7 +129,7 @@ export default function Blogs() {
 
                                 >
                                     <div>
-                                        <label htmlFor="title" className="block text-sm font-medium text-stone-700 mb-2">
+                                        <label htmlFor="title" className="block text-sm font-medium text-stone-700 mb-2 font-work font-semibold">
                                             Blog Title
                                         </label>
                                         <input
@@ -137,7 +137,7 @@ export default function Blogs() {
                                             id="title"
                                             name="title"
                                             placeholder="Enter your blog title"
-                                            className="w-full px-4 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500 transition-all duration-300"
+                                            className="w-full px-4 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500 transition-all duration-300 font-work font-semibold"
                                             value={blogTitle}
                                             onChange={(e) => setBlogTitle(e.target.value)}
                                         />
@@ -148,7 +148,7 @@ export default function Blogs() {
 
 
 
-                                    <label htmlFor="title" className="block text-sm font-medium text-stone-700 mb-2">
+                                    <label htmlFor="title" className="block text-sm font-bold  text-stone-700 mb-2 font-work ">
                                         Blog filter
                                     </label>
                                     <div
@@ -159,11 +159,12 @@ export default function Blogs() {
                                             // append to the second push and pop lmao
                                             <div className="inline-block" key={index}>
                                                 <div
-                                                    className="flex items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-sm sm:text-base md:text-lg lg:text-xl transition-all"
+                                                    // add on hover animation later
+                                                    className="flex items-center bg-stone-200 hover:bg-stone-500 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-md transition-all"
                                                     key={index}
                                                     onClick={() => handleCategory(index)}
                                                 >
-                                                    <p className="px-1 sm:px-2">
+                                                    <p className="px-1 sm:px-2 font-work font-semibold">
                                                         {item}
                                                     </p>
                                                 </div>
@@ -183,7 +184,7 @@ export default function Blogs() {
                                                 className="inline-block"
                                                 key={index}
                                             >
-                                                <div className="flex cursor-pointer items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-base sm:text-lg md:text-xl transition-all">
+                                                <div className="flex cursor-pointer items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-base font-work font-semibold transition-all">
                                                     <p className="">
                                                         {item}
                                                     </p>

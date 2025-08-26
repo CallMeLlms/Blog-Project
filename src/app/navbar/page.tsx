@@ -8,10 +8,10 @@ export default function NavBar () {
 
     // TODO L4TER
     return (
-        <nav className="bg-stone-700 w-full h-16 flex items-center px-6 shadow-md">
+        <nav className="bg-[rgb(138,138,138)] w-full h-16 flex items-center px-6 shadow-md rounded-2xl border-white border-2">
             {/* Logo/Brand */}
             <div className="flex-1">
-                <Link href="/" className="text-white text-xl font-bold tracking-wide hover:text-stone-300 transition-colors">
+                <Link href="/" className="text-[rgb(25,167,206)] text-xl font-bold tracking-wide">
                     Blogify
                 </Link>
             </div>
@@ -21,7 +21,7 @@ export default function NavBar () {
                 {items.map((item, index) => (
                     <li key={index}>
                         <Link
-                            className="text-white px-3 py-2 rounded-md hover:bg-stone-600 hover:text-stone-200 transition-colors font-medium"
+                            className="text-black px-3 py-2 rounded-md font-medium"
                             href={item.href}
                         >
                             {item.name}
