@@ -27,7 +27,7 @@ import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
 export default function Blogs() {
     const [blogTitle, setBlogTitle] = useState("");
 
-    const [displayModal, setDisplayModal] = useState(false);
+    const [displayModal, setDisplayModal] = useState(true);
 
     const [generateRespond, setGenerateRespond] = useState<string | null>(null);
 
@@ -82,10 +82,10 @@ export default function Blogs() {
 
             const data = await response.json();
 
-        
+
             if (response.ok) {
-                console.log("Ai respond ", data.output);
-                setGenerateRespond(data);
+                console.log("Ai respond ", data);
+                setGenerateRespond(data.output);
                 setDisplayModal(true); // Show modal when response is ready
             } else {
                 console.error("error", data.error);

@@ -32,7 +32,7 @@ export async function POST(req: Request) {
       - Content: 
       ${formattedContent}
       - Additional Content: ${prompt.additionalBlogContent}
-      - Introduction + content should be 150–300 words in total.
+      - Introduction + content should be 150 to 300 words in total.
       - Include at least 2 sections.
       - Follow instructions: ${prompt.aiInstructions}
       - Respond ONLY with valid JSON, no extra text.
