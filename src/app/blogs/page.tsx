@@ -82,9 +82,10 @@ export default function Blogs() {
 
             const data = await response.json();
 
+        
             if (response.ok) {
                 console.log("Ai respond ", data.output);
-                setGenerateRespond(data.output);
+                setGenerateRespond(data);
                 setDisplayModal(true); // Show modal when response is ready
             } else {
                 console.error("error", data.error);
@@ -115,7 +116,6 @@ export default function Blogs() {
 
                     {nextStep ? (<>
                         <AdditionalBlogSteps
-                            nextStep={nextStep}
                             setNextStep={setNextStep}
                             aiInstructions={aiInstructions}
                             setAiBlogInstructions={setAiBlogInstructions}

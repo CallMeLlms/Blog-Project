@@ -6,8 +6,6 @@ type modalTypes = {
     onClose: () => void 
 }
 
-
-
  /* 
     boxX < targetWidth || meaning if the box is less than targetWidth is not propbably inside
     
@@ -21,11 +19,9 @@ type modalTypes = {
  */
 
 
-
-
 export default function ModalGenerate({ aiRespond, isOpen, onClose }: modalTypes ) {
     // Prevent background scrolling when modal is open
-    
+
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden";

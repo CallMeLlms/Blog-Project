@@ -11,21 +11,31 @@ export async function POST(req: Request) {
     
     const { prompt } = await req.json();
 
+
+    const formattedContent = Array.isArray(prompt.content) 
+    ? prompt.content.map((item: string, i: number) => `${i + 1}. ${item}`).join("\n") 
+    : prompt.content;
+
     const promptString = `
-        Write a blog post with the following details:
+      Write a blog post in JSON format with the following schema:
+      {
+        "title": "string",
+        "introduction": "string",
+        "sections": [
+          { "heading": "string", "content": "string" }
+        ],
+        "conclusion": "string"
+      }
 
-        Title: "${prompt.title}"
-
-        Content: 
-        ${prompt.content}
-
-        AdditionalBlogContent: 
-        ${prompt.additionalBlogContent}
-
-        Instructions:
-        ${prompt.blogInstructions}
-
-        Please follow the instructions above as closely as possible. Make it into medium paragraph blog more than 100 words not less than 300
+      Requirements:
+      - Title: "${prompt.title}"
+      - Content: 
+      ${formattedContent}
+      - Additional Content: ${prompt.additionalBlogContent}
+      - Introduction + content should be 150–300 words in total.
+      - Include at least 2 sections.
+      - Follow instructions: ${prompt.aiInstructions}
+      - Respond ONLY with valid JSON, no extra text.
     `;
 
     try {
@@ -34,8 +44,15 @@ export async function POST(req: Request) {
             contents: promptString,
         })
 
-        return NextResponse.json({ output: res.text })
-        
+        const text = res.candidates?.[0]?.content?.parts?.[0]?.text || "";
+
+        // Clean possible ```json fences
+        const cleaned = text.replace(/```json|```/g, "").trim();
+
+        const blogJson = JSON.parse(cleaned);
+
+        return NextResponse.json({output: blogJson});
+            
     } catch (err) {
 
         return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
