@@ -97,10 +97,18 @@ export default function Blogs() {
     }
 
 
-    return (
-        <section className="relative">
 
-            <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-4xl">
+    return (
+        <section className="relative  ">
+            <div
+                className="absolute inset-0 z-0"
+                style={{
+                    background:
+                        "radial-gradient(circle at top,rgb(54, 54, 54), #000000)",
+                }}
+            />
+
+            <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
                 <NavBar />
             </div>
 
@@ -110,9 +118,18 @@ export default function Blogs() {
                 onClose={() => setDisplayModal(false)}
             />
 
-            <div className="bg-[rgb(61,61,61)] min-h-screen w-full flex justify-center items-center">
-                <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-2xl">
-                    <h1 className="text-3xl font-bold text-center mb-6 text-stone-800">Generate your blog</h1>
+            <div className=" min-h-screen w-full flex justify-center items-center">
+
+                <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 shadow-lg rounded-lg 
+                p-8 w-[500px] max-w-2xl border-2 border-white mt-12 ml-4 mr-4 lg:mt-0 lg:ml-0 lg:mr-0
+                ">
+                    <h1 className=" text-center mb-6 text-white font-open
+                    
+                    text-2xl
+                    sm:text-2xl
+                    lg:text-4xl
+                    
+                    ">Generate your blog</h1>
 
                     {nextStep ? (<>
                         <AdditionalBlogSteps
@@ -120,109 +137,109 @@ export default function Blogs() {
                             aiInstructions={aiInstructions}
                             setAiBlogInstructions={setAiBlogInstructions}
                             blogAdditionalContent={blogAdditionalContent}
-                            setBlogAdditionalContent={setBlogAdditionalContent} 
+                            setBlogAdditionalContent={setBlogAdditionalContent}
                             handlePrompt={handlePrompt}
-                            /></>) : (<>
+                        /></>) : (<>
 
-                                <form className="space-y-6"
-                                    onSubmit={handlePrompt}
+                            <form className="space-y-6"
+                                onSubmit={handlePrompt}
 
-                                >
-                                    <div>
-                                        <label htmlFor="title" className="block text-sm font-medium text-stone-700 mb-2 font-work font-semibold">
-                                            Blog Title
-                                        </label>
-                                        <input
-                                            type="text"
-                                            id="title"
-                                            name="title"
-                                            placeholder="Enter your blog title"
-                                            className="w-full px-4 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500 transition-all duration-300 font-work font-semibold"
-                                            value={blogTitle}
-                                            onChange={(e) => setBlogTitle(e.target.value)}
-                                        />
-                                    </div>
-
-
-                                    {/* category content */}
-
-
-
-                                    <label htmlFor="title" className="block text-sm font-bold  text-stone-700 mb-2 font-work ">
-                                        Blog filter
+                            >
+                                <div>
+                                    <label htmlFor="title" className="block text-sm font-medium text-white mb-2 font-open">
+                                        Blog Title
                                     </label>
-                                    <div
-                                        className="flex w-full flex-wrap"
-                                    >
-
-                                        {filterCategory.map((item, index) => (
-                                            // append to the second push and pop lmao
-                                            <div className="inline-block" key={index}>
-                                                <div
-                                                    // add on hover animation later
-                                                    className="flex items-center bg-stone-200 hover:bg-stone-500 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-md transition-all"
-                                                    key={index}
-                                                    onClick={() => handleCategory(index)}
-                                                >
-                                                    <p className="px-1 sm:px-2 font-work font-semibold">
-                                                        {item}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    {/* Drop area */}
-
-                                    <div
-                                        className="w-full min-h-[48px] border-dashed border-2 rounded-xl border-neutral-200 p-1 sm:p-2 md:p-4 flex flex-wrap gap-2 mt-2"
-                                    >
+                                    <input
+                                        type="text"
+                                        id="title"
+                                        name="title"
+                                        placeholder="Enter your blog title"
+                                        className="w-full px-4 py-2 border border-white rounded-md focus:outline-none text-white"
+                                        value={blogTitle}
+                                        onChange={(e) => setBlogTitle(e.target.value)}
+                                    />
+                                </div>
 
 
-                                        {categoryItems.map((item, index) => (
+                                {/* category content */}
+
+
+
+                                <label htmlFor="title" className="block text-sm font-medium text-white mb-2 font-open">
+                                    Blog filter
+                                </label>
+                                <div
+                                    className="flex w-full flex-wrap"
+                                >
+
+                                    {filterCategory.map((item, index) => (
+                                        // append to the second push and pop lmao
+                                        <div className="inline-block" key={index}>
                                             <div
-                                                className="inline-block"
+                                                // add on hover animation later
+                                                className="flex items-center bg-stone-200 hover:bg-stone-500 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-md transition-all"
                                                 key={index}
+                                                onClick={() => handleCategory(index)}
                                             >
-                                                <div className="flex cursor-pointer items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-base font-work font-semibold transition-all">
-                                                    <p className="">
-                                                        {item}
-                                                    </p>
-
-                                                    <button
-                                                        className="ml-2 text-black hover:bg-black hover:text-white rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-150 text-base sm:text-lg md:text-xl"
-                                                        aria-label="Remove"
-                                                        type="button"
-                                                        onClick={() => handleRemoveCategory(index)}
-                                                    >
-                                                        <X size={16} />
-                                                    </button>
-                                                </div>
+                                                <p className="px-1 sm:px-2 font-open font-semibold">
+                                                    {item}
+                                                </p>
                                             </div>
-                                        ))}
-                                    </div>
+                                        </div>
+                                    ))}
+                                </div>
 
-                                    <div className="flex w-full justify-end mt-2">
-                                        {/* TODO TARNSITION INTO ENHANCEMENT SECTION */}
-                                        <button
-                                            type="button"
-                                            className="bg-stone-800 text-white px-2 py-2 rounded-md hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 transition-all duration-300
-                                    flex self-center
-                                    "
-                                            onClick={(e) => {
-                                                handleNextStep(e)
-                                            }}
+                                {/* Drop area */}
+
+                                <div
+                                    className="w-full min-h-[48px] border-dashed border-2 rounded-xl border-neutral-200 p-1 sm:p-2 md:p-4 flex flex-wrap gap-2 mt-2"
+                                >
+
+
+                                    {categoryItems.map((item, index) => (
+                                        <div
+                                            className="inline-block"
+                                            key={index}
                                         >
-                                            Next
-                                            <div className="">
-                                                <ArrowRight color="white" size={24} />
+                                            <div className="flex items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-base font-work font-semibold transition-all">
+                                                <p className="">
+                                                    {item}
+                                                </p>
+
+                                                <button
+                                                    className="ml-2 text-black hover:bg-black hover:text-white rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-150 text-base sm:text-lg md:text-xl"
+                                                    aria-label="Remove"
+                                                    type="button"
+                                                    onClick={() => handleRemoveCategory(index)}
+                                                >
+                                                    <X size={16} />
+                                                </button>
                                             </div>
-                                        </button>
-                                    </div>
-                                </form>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="flex w-full justify-end mt-2">
+                                    {/* TODO TARNSITION INTO ENHANCEMENT SECTION */}
+                                    <button
+                                        type="button"
+                                        className="bg-stone-800 text-white px-2 py-2 rounded-md hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 transition-all duration-300
+                                                flex self-center
+                                            "
+                                        onClick={(e) => {
+                                            handleNextStep(e)
+                                        }}
+                                    >
+                                        Next
+                                        <div className="">
+                                            <ArrowRight color="white" size={24} />
+                                        </div>
+                                    </button>
+                                </div>
+                            </form>
 
 
-                            </>)}
+                        </>)}
 
                     {/* {generateRespond && <><p>{generateRespond}</p></>} */}
 
