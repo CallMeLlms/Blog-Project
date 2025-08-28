@@ -49,8 +49,8 @@ export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAi
 
                     <div className="w-full flex justify-between mt-2">
                         <button
-                            className="bg-stone-800 text-white px-2 py-2 rounded-md hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 transition-all duration-300
-                                            flex self-center"
+                            className="bg-[rgba(114,114,114,0.15) border-white border-2 text-white px-2 py-2 rounded-md focus:outline-none
+                                    flex self-center hover:bg-[rgba(243,243,243,0.3)] hover:backdrop-blur-sm duration-300"
                             type="button"
                             onClick={() => {
                                 setNextStep(false)
@@ -62,7 +62,8 @@ export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAi
 
                         <button
                             type="submit"
-                            className="bg-stone-800 text-white px-2 py-2 rounded-md hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 transition-all duration-300"
+                            className="bg-[rgba(114,114,114,0.15) border-white border-2 text-white px-2 py-2 rounded-md focus:outline-none
+                                        self-center hover:bg-[rgba(243,243,243,0.3)] hover:backdrop-blur-sm duration-300"
                         >
                             Generate blog
                         </button>

@@ -1,4 +1,4 @@
-
+"use client"
 
 import NavBar from "@/app/navbar/page"
 import CardDisplay from "@/app/component/CardDisplay"
