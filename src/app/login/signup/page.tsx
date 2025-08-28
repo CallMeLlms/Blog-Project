@@ -59,7 +59,10 @@ export default function SignUp() {
                 }}
             />
 
-            <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 shadow-lg rounded-lg p-8 w-full max-w-md border-2 border-white">
+            <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 shadow-lg rounded-lg p-8 w-full max-w-md border-2 border-white
+            
+            ml-4 mr-4 lg:ml-0 lg:mr-0
+            ">
                 <h2 className="text-2xl font-bold mb-6 text-center font-open text-white">Sign Up</h2>
 
                 {/* Error message display */}

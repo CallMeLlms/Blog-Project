@@ -32,7 +32,9 @@ export default function SignIn() {
     }
 
     return (
-    <div className="min-h-screen flex items-center justify-center  bg-gradient-to-bl from-gray-50 to-slate-600">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-bl from-gray-50 to-slate-600
+
+    ">
 
             <div
                 className="absolute inset-0 z-0 pointer-events-none"
@@ -47,7 +49,11 @@ export default function SignIn() {
                 }}
             />
 
-            <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 shadow-lg rounded-lg p-8 rounded-lg shadow-lg w-full max-w-md border-2 border-white">
+            <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 
+            shadow-lg rounded-lg p-8 rounded-lg shadow-lg w-full max-w-md border-2 border-white
+            
+            ml-4 mr-4 lg:ml-0 lg:mr-0
+            ">
                 <h2 className="text-2xl font-bold mb-6 text-center font-open text-white">Sign In</h2>
                 {/* Error message display */}
                 {signInError && (
@@ -71,7 +77,7 @@ export default function SignIn() {
                             onChange={(e) => setUserPassword(e.target.value)}
                             className="mt-1 block w-full px-4 py-2 border border-white font-open rounded-md text-white focus:outline-none" />
                     </div>
-                    <button type="submit" className="w-full font-open bg-[rgba(119,119,119,0.25)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 border-white border-2 text-white py-2 rounded-md
+                    <button type="submit" className="w-full font-open bg-[rgba(53,53,53,0.13)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 border-white border-2 text-white py-2 rounded-md
                     hover:bg-[rgba(194,194,194,0.25)] duration-300
                     ">Sign In</button>
                 </form>
