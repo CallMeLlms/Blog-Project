@@ -1,11 +1,14 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import NavBar from "../navbar/page"
 import ModalGenerate from "../component/ModalGenerate";
 import { ArrowRight } from 'lucide-react';
 import { X } from 'lucide-react';
 import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
+import { createClient } from "@/utils/supabase/client";
+import { useRouter } from "next/navigation";
+import CheckLoginModal from "../component/CheckLogin";
 {/*
     TODO
     
@@ -25,6 +28,9 @@ import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
 
 // CREATE BLOGS MANY COMPONENTS????
 export default function Blogs() {
+
+    const router = useRouter();
+
     const [blogTitle, setBlogTitle] = useState("");
 
     const [displayModal, setDisplayModal] = useState(false);
@@ -45,8 +51,24 @@ export default function Blogs() {
     const [blogAdditionalContent, setBlogAdditionalContent] = useState("");
 
 
-    const handleNextStep = (e: React.MouseEvent) => {
-        setNextStep(true);
+    // CHECK USER IS LOGIN
+
+    // PASS THIS TO CREATE MODAL
+    const [isUserLogin, setIsUserLogin] = useState(false);
+
+
+    const handleCheckUser = async () => {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (!user) {
+            setIsUserLogin(true);
+
+        } else {
+            setIsUserLogin(false);
+            console.log(`user Login`)
+            setNextStep(true);
+        }
     }
 
     const handleCategory = (index: number) => {
@@ -63,6 +85,7 @@ export default function Blogs() {
 
     const handlePrompt = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
 
         try {
             const response = await fetch('/api/ai', {
@@ -96,33 +119,42 @@ export default function Blogs() {
 
     }
 
+    // CHECK USER IF LOGGIN
 
 
     return (
         <section className="bg-gradient-to-bl from-gray-50 to-slate-600 relative">
 
-        <div
-            className="absolute inset-0 z-0 pointer-events-none"
-            style={{
-            backgroundImage: `
+            <div
+                className="absolute inset-0 z-0 pointer-events-none"
+                style={{
+                    backgroundImage: `
                 repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
                 repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
                 radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
                 radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
             `,
-            backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
-            }}
-        />
+                    backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
+                }}
+            />
 
             <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
                 <NavBar />
             </div>
+
+            <CheckLoginModal
+                isOpen={isUserLogin}
+                onClose={() => setIsUserLogin(false)}
+            />
+            
 
             <ModalGenerate
                 aiRespond={generateRespond}
                 isOpen={displayModal}
                 onClose={() => setDisplayModal(false)}
             />
+
+            
 
             <div className=" min-h-screen w-full flex justify-center items-center">
 
@@ -137,6 +169,8 @@ export default function Blogs() {
                     
                     ">Generate your blog</h1>
 
+                    {/* Is both true? */}
+       
                     {nextStep ? (<>
                         <AdditionalBlogSteps
                             setNextStep={setNextStep}
@@ -145,6 +179,7 @@ export default function Blogs() {
                             blogAdditionalContent={blogAdditionalContent}
                             setBlogAdditionalContent={setBlogAdditionalContent}
                             handlePrompt={handlePrompt}
+
                         /></>) : (<>
 
                             <form className="space-y-6"
@@ -232,8 +267,8 @@ export default function Blogs() {
                                         className="bg-[rgba(114,114,114,0.15)] border-white border-2 text-white px-2 py-2 rounded-md focus:outline-none
                                                 flex self-center hover:bg-[rgba(243,243,243,0.13)] hover:backdrop-blur-sm duration-300
                                             "
-                                        onClick={(e) => {
-                                            handleNextStep(e)
+                                        onClick={() => {
+                                            handleCheckUser()
                                         }}
                                     >
                                         Next

@@ -84,6 +84,7 @@ export default function SignUp() {
                             onChange={(e) => setUserEmail(e.target.value)}
                         />
                     </div>
+
                     <div>
                         <label htmlFor="password" className="font-open block text-sm font-medium text-white">Password</label>
                         <input
@@ -93,6 +94,7 @@ export default function SignUp() {
                             onChange={(e) => setUserPassword(e.target.value)}
                         />
                     </div>
+
                     <div>
                         <label htmlFor="confirmPassword" className="font-open block text-sm font-medium text-white">Confirm Password</label>
                         <input
@@ -114,7 +116,7 @@ export default function SignUp() {
                     Already have an account?{' '}
                     <Link href="/login/signin" className="text-white hover:underline font-open font-medium">Sign In</Link>
                 </p>
-
+                
             </div>
         </div>
     )
