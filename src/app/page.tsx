@@ -1,6 +1,4 @@
-import Image from "next/image";
-import NavBar from "./navbar/page";
-import CardDisplay from "./component/CardDisplay";
+import NavBar from "./(navbar)/page";
 export default function Home() {
 
 

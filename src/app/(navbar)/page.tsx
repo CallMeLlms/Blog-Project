@@ -4,16 +4,16 @@ import Link from "next/link";
 import { Menu } from 'lucide-react';
 import { useState } from "react";
 
-
 export default function NavBar() {
+
     const [isOpen, setIsOpen] = useState(false);
 
-
     const items = [
-        { name: "Blog Created", href: "../blogs/blogsCreated" },
+        { name: "Blog Created", href: "/blogsCreated"},
         { name: "Create Blogs", href: "../blogs" },
         { name: "Login", href: "../login/signin" },
     ];
+
 
     // TODO L4TER
     return (
@@ -38,7 +38,6 @@ export default function NavBar() {
                     </li>
                 ))}
             </ul>
-
         </nav>
     )
 } 

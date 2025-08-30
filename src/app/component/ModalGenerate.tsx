@@ -46,6 +46,7 @@ export default function ModalGenerate({ aiRespond, isOpen, onClose }: any ) {
                     <h1 className="text-2xl font-bold">{aiRespond?.title}</h1>
                     <p>{aiRespond?.introduction}</p>
                     {aiRespond?.sections?.map((sec : any, i : any) => (
+                        
                         <div key={i}>
                         <h2>{sec.heading}</h2>
                         <p>{sec.content}</p>

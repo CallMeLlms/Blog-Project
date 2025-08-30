@@ -1,11 +1,11 @@
 "use client"
 import { createClient } from "@/utils/supabase/client"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 
 export default function SignIn() {
-
+  
     const router = useRouter();
 
     const [userEmail, setUserEmail] = useState("");
@@ -31,6 +31,7 @@ export default function SignIn() {
 
     }
 
+    
     return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-bl from-gray-50 to-slate-600
 

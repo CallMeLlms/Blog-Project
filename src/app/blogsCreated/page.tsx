@@ -1,6 +1,6 @@
 "use client"
 
-import NavBar from "@/app/navbar/page"
+import NavBar from "@/app/(navbar)/page"
 import CardDisplay from "@/app/component/CardDisplay"
 
 export default function BlogsCreated() {

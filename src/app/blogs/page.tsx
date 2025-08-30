@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import NavBar from "../navbar/page"
+import NavBar from "../(navbar)/page"
 import ModalGenerate from "../component/ModalGenerate";
 import { ArrowRight } from 'lucide-react';
 import { X } from 'lucide-react';
@@ -59,11 +59,10 @@ export default function Blogs() {
 
     const handleCheckUser = async () => {
         const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        const { data: { session } } = await supabase.auth.getSession();
 
-        if (!user) {
+        if (!session) {
             setIsUserLogin(true);
-
         } else {
             setIsUserLogin(false);
             console.log(`user Login`)
@@ -120,7 +119,6 @@ export default function Blogs() {
     }
 
     // CHECK USER IF LOGGIN
-
 
     return (
         <section className="bg-gradient-to-bl from-gray-50 to-slate-600 relative">
