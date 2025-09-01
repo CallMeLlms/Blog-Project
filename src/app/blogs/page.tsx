@@ -9,6 +9,7 @@ import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import CheckLoginModal from "../component/CheckLogin";
+import { Session } from "inspector/promises";
 {/*
     TODO
     
@@ -50,6 +51,10 @@ export default function Blogs() {
 
     const [blogAdditionalContent, setBlogAdditionalContent] = useState("");
 
+    // SAVE BLOG RESPOND 
+
+    const [acceptAiRespond, setAcceptAiRespond] = useState("");
+
 
     // CHECK USER IS LOGIN
 
@@ -59,15 +64,19 @@ export default function Blogs() {
 
     const handleCheckUser = async () => {
         const supabase = createClient();
-        const { data: { session } } = await supabase.auth.getSession();
+        
+        const { data: {session}} = await supabase.auth.getSession()
 
         if (!session) {
             setIsUserLogin(true);
+            console.log("user not logged in")
+
         } else {
             setIsUserLogin(false);
             console.log(`user Login`)
-            setNextStep(true);
+            setNextStep(true); 
         }
+        
     }
 
     const handleCategory = (index: number) => {

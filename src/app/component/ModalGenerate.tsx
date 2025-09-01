@@ -1,5 +1,8 @@
-import { useEffect } from "react";
+"use client"
+import { useEffect, useState } from "react";
 
+
+//  fix later
 type modalTypes = { 
     aiRespond: string | null, 
     isOpen: boolean, 
@@ -22,6 +25,11 @@ type modalTypes = {
 export default function ModalGenerate({ aiRespond, isOpen, onClose }: any ) {
     // Prevent background scrolling when modal is open
 
+
+    useEffect(() => {
+        console.log(aiRespond?.title)
+    }, );
+
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden";
@@ -40,20 +48,27 @@ export default function ModalGenerate({ aiRespond, isOpen, onClose }: any ) {
 
             {/* Height auto */}
             {/* FORMAT AI RESPOND */}
-            <div className="bg-white rounded-lg shadow-lg p-8 max-w-4xl w-full relative max-w-4xl h-[50%] overflow-y-auto">
-                <h2 className="text-xl font-bold mb-4">AI Generated Blog Output</h2>
-                <div className="mb-6 whitespace-pre-wrap break-words">
-                    <h1 className="text-2xl font-bold">{aiRespond?.title}</h1>
-                    <p>{aiRespond?.introduction}</p>
-                    {aiRespond?.sections?.map((sec : any, i : any) => (
-                        
-                        <div key={i}>
-                        <h2>{sec.heading}</h2>
-                        <p>{sec.content}</p>
+            <div className="bg-white rounded-lg shadow-lg p-8 w-full relative max-w-4xl h-[50%] overflow-y-auto">
+                <div className="mb-6 whitespace-pre-wrap break-words flex flex-col gap-4">
+                
+                    <h1 className="text-4xl font-bold font-open">{aiRespond?.title}</h1>
+                    <p className="font-open whitespace-pre-wrap">{aiRespond?.introduction}</p>
+                    
+                    {aiRespond?.sections?.map((sec : any, i : number) => (    
+                        <div key={i}
+                        className="whitespace-pre-wrap break-words"
+                        >
+                            <div className="">
+                                <h2 className="font-open text-xl font-semibold">{sec.heading}</h2>
+                            </div>
+
+                            <div>
+                                <p className="font-open text-md">{sec.content}</p>
+                            </div>
                         </div>
                     ))}
 
-                    <p>{aiRespond?.conclusion}</p>
+                    <p className="font-open">{aiRespond?.conclusion}</p>
                 </div>
                 <div className="flex justify-end gap-2">
                     <button
@@ -61,6 +76,15 @@ export default function ModalGenerate({ aiRespond, isOpen, onClose }: any ) {
                         onClick={onClose}
                     >
                         Close
+                    </button>
+
+
+
+                    {/* save the respond to database */}
+                    <button
+                        className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                    >
+                        Accept
                     </button>
                     {/* You can add a Save button here if needed */}
                 </div>
