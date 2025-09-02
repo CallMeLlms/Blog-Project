@@ -9,25 +9,10 @@ import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import CheckLoginModal from "../component/CheckLogin";
-import { Session } from "inspector/promises";
-{/*
-    TODO
-    
-    ENHANCE WITH AI BTN,
-    Add Text Area format
 
-    Add a fuction where it can add H1 document or p
-    Add Restriction
 
-    Modal Display to popup when generating a blog, with confirm btn.
-    
-    This ia a blog idea maker!!
 
-*/}
 
-{/* AI input field instructions */ }
-
-// CREATE BLOGS MANY COMPONENTS????
 export default function Blogs() {
 
     const router = useRouter();
@@ -37,6 +22,7 @@ export default function Blogs() {
     const [displayModal, setDisplayModal] = useState(false);
 
     const [generateRespond, setGenerateRespond] = useState<string | null>(null);
+
 
     const [filterCategory, setFilterCategory] = useState(["General", "Techy", "Business", "Emotional",]);
 
@@ -51,12 +37,18 @@ export default function Blogs() {
 
     const [blogAdditionalContent, setBlogAdditionalContent] = useState("");
 
-    // SAVE BLOG RESPOND 
+    // FORMATTED RESPOND 
+    const [introductionFormatted, setIntroductionFormatted] = useState("");
 
-    const [acceptAiRespond, setAcceptAiRespond] = useState("");
+    const [conclusionFormatted, setConclusionFormatted] = useState("");
 
+    const [sectionFormatted, setSectionFormatted] = useState([]);
 
-    // CHECK USER IS LOGIN
+    // useEffect(() => {
+    //     if(sectionFormatted) {
+    //         console.log(sectionFormatted);
+    //     }
+    // },)
 
     // PASS THIS TO CREATE MODAL
     const [isUserLogin, setIsUserLogin] = useState(false);
@@ -64,8 +56,8 @@ export default function Blogs() {
 
     const handleCheckUser = async () => {
         const supabase = createClient();
-        
-        const { data: {session}} = await supabase.auth.getSession()
+
+        const { data: { session } } = await supabase.auth.getSession()
 
         if (!session) {
             setIsUserLogin(true);
@@ -74,10 +66,42 @@ export default function Blogs() {
         } else {
             setIsUserLogin(false);
             console.log(`user Login`)
-            setNextStep(true); 
+            setNextStep(true);
         }
-        
+
     }
+
+
+    const handleSaveBlog = async () => {
+        const supabase = createClient();
+
+        const {data:  {user }} = await supabase.auth.getUser();
+
+        
+        if(user && blogTitle && introductionFormatted && sectionFormatted && conclusionFormatted && generateRespond) {
+            const {data, error} = await supabase
+            .from('blog_table')
+            .insert([
+                {
+                    // user_blog_creator: user.id,
+                    title: blogTitle,
+                    introduction: introductionFormatted,
+                    sections: sectionFormatted, 
+                    conclusion: conclusionFormatted,
+                },
+            ])
+            .select();
+
+            if (error) {
+                console.error("error saving blog", error)
+            } else {
+                console.log("Blog Saved successfully")
+            }
+        }
+    }
+
+
+
 
     const handleCategory = (index: number) => {
         const category = filterCategory[index];
@@ -115,7 +139,7 @@ export default function Blogs() {
 
 
             if (response.ok) {
-                console.log("Ai respond ", data);
+                // console.log("Ai respond ", data);
                 setGenerateRespond(data.output);
                 setDisplayModal(true); // Show modal when response is ready
             } else {
@@ -153,15 +177,19 @@ export default function Blogs() {
                 isOpen={isUserLogin}
                 onClose={() => setIsUserLogin(false)}
             />
-            
+
 
             <ModalGenerate
                 aiRespond={generateRespond}
                 isOpen={displayModal}
                 onClose={() => setDisplayModal(false)}
+                onSave={handleSaveBlog}
+                formatConclusionRespond={setConclusionFormatted}
+                formatIntroductionRespond={setIntroductionFormatted}
+                formatSectionRespond={setSectionFormatted}
             />
 
-            
+
 
             <div className=" min-h-screen w-full flex justify-center items-center">
 
@@ -177,7 +205,7 @@ export default function Blogs() {
                     ">Generate your blog</h1>
 
                     {/* Is both true? */}
-       
+
                     {nextStep ? (<>
                         <AdditionalBlogSteps
                             setNextStep={setNextStep}

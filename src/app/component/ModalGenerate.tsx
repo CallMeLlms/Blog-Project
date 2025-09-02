@@ -22,13 +22,19 @@ type modalTypes = {
  */
 
 
-export default function ModalGenerate({ aiRespond, isOpen, onClose }: any ) {
+export default function ModalGenerate({ aiRespond, isOpen, onClose, onSave, formatIntroductionRespond, formatConclusionRespond, formatSectionRespond }: any ) {
     // Prevent background scrolling when modal is open
 
+    // Testing
 
-    useEffect(() => {
-        console.log(aiRespond?.title)
-    }, );
+    const formatRespond = () => {
+        if (aiRespond) {
+            formatIntroductionRespond(aiRespond.introduction);
+            formatConclusionRespond(aiRespond.conclusion);
+            formatSectionRespond(aiRespond.sections)
+            onSave();
+        }
+    };
 
     useEffect(() => {
         if (isOpen) {
@@ -83,6 +89,10 @@ export default function ModalGenerate({ aiRespond, isOpen, onClose }: any ) {
                     {/* save the respond to database */}
                     <button
                         className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                        onClick={() => {
+                            formatRespond();
+                            console.log("saved!")
+                        }}
                     >
                         Accept
                     </button>

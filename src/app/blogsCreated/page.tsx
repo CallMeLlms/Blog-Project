@@ -2,10 +2,42 @@
 
 import NavBar from "@/app/(navbar)/page"
 import CardDisplay from "@/app/component/CardDisplay"
+import { createClient } from "@/utils/supabase/client";
+import { useEffect, useState } from "react";
 
 export default function BlogsCreated() {
 
     // BUILD CLEAN UP FUNCTION THAT REMOVES A BLOG IN A SET INTERVAL!
+    // const [tableData, settable]
+
+    const [blogData, setBlogData] = useState<any[]>([]);
+
+    useEffect(() => {
+        const retrieveBlogData = async () => {
+        const supabase = createClient();
+
+            try {
+                const {data, error: dbError } = await supabase
+                 .from('blog_table')
+                 .select('*')
+
+                 if (dbError) {
+                    throw dbError
+                 }
+
+                 setBlogData(data || [])
+             } catch (err) {
+                console.error("Erroe fetching ()" + err)
+             }
+        }
+
+        retrieveBlogData();
+    }, [])
+
+    useEffect(() => {
+        console.log("data", blogData)
+    }, [blogData])
+
 
     const a = 10;
 
@@ -15,11 +47,11 @@ export default function BlogsCreated() {
                 className="absolute inset-0 z-0 pointer-events-none"
                 style={{
                     backgroundImage: `
-            repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-            repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-            radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
-            radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
-          `,
+                        repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
+                        repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
+                        radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
+                        radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
+                    `,
                     backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
                 }}
             />
@@ -33,7 +65,7 @@ export default function BlogsCreated() {
             <section className="Content relative overflow-y-auto h-screen pt-46">
                 <div className="inline-block">
                     <div className="flex flex-row gap-6 flex-wrap justify-evenly p-2">
-                        
+
                         {/*  
                             TODO DELETE LATER
                         */}
