@@ -9,11 +9,12 @@ import ModalSelectBlog from "../component/ModalSelectBlog";
 
 export default function BlogsCreated() {
 
-    // BUILD CLEAN UP FUNCTION THAT REMOVES A BLOG IN A SET INTERVAL!
-    // const [tableData, settable]
-
+    // Change later
     const [blogData, setBlogData] = useState<any[]>([]);
-    
+    const [selectedBlog, setSelectedBlog] = useState(null);
+
+    const [isOpen, setIsOpen] = useState(false);
+
 
     useEffect(() => {
         const retrieveBlogData = async () => {
@@ -23,7 +24,7 @@ export default function BlogsCreated() {
                 const { data, error: dbError } = await supabase
                     .from('blog_table')
                     .select('*')
-                    // .single();
+                // .single();
 
                 if (dbError) {
                     throw dbError
@@ -35,16 +36,9 @@ export default function BlogsCreated() {
                 console.error("Erroe fetching ()" + err)
             }
         }
-
         retrieveBlogData();
     }, [])
 
-    // useEffect(() => {
-    //     console.log("data", blogData)
-    // }, [blogData])
-
-
-    const a = 2;
 
     return (
         <div className="h-screen w-screen bg-gradient-to-bl from-gray-50 to-slate-600 relative">
@@ -65,36 +59,32 @@ export default function BlogsCreated() {
                 <NavBar />
             </div>
 
-            {/* BLOG CREATED WILL BE DISPLAYED HERE */}
-            {/* BLOG COMPONENTS */}
+
+            {/* BLOG DISPLAY MODAL */}
+            <ModalSelectBlog
+                isOpen={isOpen}
+                blogData={selectedBlog}
+                onClose={() => setIsOpen(false)}
+            />
+
             <section className="Content relative overflow-y-auto h-screen pt-46">
                 <div className="inline-block">
                     <div className="flex flex-row gap-6 flex-wrap justify-evenly p-2">
 
-                        {/*  
-                            TODO DELETE LATER
-                        */}
-
-                        {/* {[...Array(a)].map((_, i) => (
-                            <CardDisplay blogData={blogData} key={i} />
-                        ))} */}
 
                         {blogData.map((blogPost, i) => (
-                            <div 
-                            key={i}
-                            onClick={() => {
-                                alert("hello")
-                            }}
+                            <div
+                                key={i}
+                                onClick={() => {
+                                    setSelectedBlog(blogPost)
+                                    setIsOpen(true)
+                                }}
                             >
                                 <CardDisplay blogData={blogPost} key={i}
                                 />
                             </div>
                         ))}
 
-                        {/* {blogData.map(({}) => (
-                            <div>
-                            </div>
-                        ))} */}
 
                     </div>
                 </div>
