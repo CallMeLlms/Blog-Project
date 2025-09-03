@@ -11,35 +11,38 @@ export default function BlogsCreated() {
     // const [tableData, settable]
 
     const [blogData, setBlogData] = useState<any[]>([]);
+    
 
     useEffect(() => {
         const retrieveBlogData = async () => {
-        const supabase = createClient();
+            const supabase = createClient();
 
             try {
-                const {data, error: dbError } = await supabase
-                 .from('blog_table')
-                 .select('*')
+                const { data, error: dbError } = await supabase
+                    .from('blog_table')
+                    .select('*')
+                    // .single();
 
-                 if (dbError) {
+                if (dbError) {
                     throw dbError
-                 }
+                }
 
-                 setBlogData(data || [])
-             } catch (err) {
+                console.log(data)
+                setBlogData(data || [])
+            } catch (err) {
                 console.error("Erroe fetching ()" + err)
-             }
+            }
         }
 
         retrieveBlogData();
     }, [])
 
-    useEffect(() => {
-        console.log("data", blogData)
-    }, [blogData])
+    // useEffect(() => {
+    //     console.log("data", blogData)
+    // }, [blogData])
 
 
-    const a = 10;
+    const a = 2;
 
     return (
         <div className="h-screen w-screen bg-gradient-to-bl from-gray-50 to-slate-600 relative">
@@ -70,9 +73,19 @@ export default function BlogsCreated() {
                             TODO DELETE LATER
                         */}
 
-                        {[...Array(a)].map((_, i) => (
-                            <CardDisplay key={i} />
+                        {/* {[...Array(a)].map((_, i) => (
+                            <CardDisplay blogData={blogData} key={i} />
+                        ))} */}
+
+                        {blogData.map((blogPost, i) => (
+                            <CardDisplay blogData={blogPost} key={i}/>
                         ))}
+
+                        {/* {blogData.map(({}) => (
+                            <div>
+                            </div>
+                        ))} */}
+
                     </div>
                 </div>
             </section>

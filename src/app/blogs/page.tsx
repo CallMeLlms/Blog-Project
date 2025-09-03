@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import NavBar from "../(navbar)/page"
 import ModalGenerate from "../component/ModalGenerate";
 import { ArrowRight } from 'lucide-react';
@@ -23,11 +23,9 @@ export default function Blogs() {
 
     const [generateRespond, setGenerateRespond] = useState<string | null>(null);
 
-
     const [filterCategory, setFilterCategory] = useState(["General", "Techy", "Business", "Emotional",]);
 
     const [categoryItems, setCategoryItems] = useState<string[]>([]);
-
 
     // NEXT STEP PAGE LOGIC
     const [nextStep, setNextStep] = useState(false);
@@ -99,8 +97,6 @@ export default function Blogs() {
             }
         }
     }
-
-
 
 
     const handleCategory = (index: number) => {
