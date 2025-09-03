@@ -4,6 +4,8 @@ import NavBar from "@/app/(navbar)/page"
 import CardDisplay from "@/app/component/CardDisplay"
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
+import ModalSelectBlog from "../component/ModalSelectBlog";
+
 
 export default function BlogsCreated() {
 
@@ -78,7 +80,15 @@ export default function BlogsCreated() {
                         ))} */}
 
                         {blogData.map((blogPost, i) => (
-                            <CardDisplay blogData={blogPost} key={i}/>
+                            <div 
+                            key={i}
+                            onClick={() => {
+                                alert("hello")
+                            }}
+                            >
+                                <CardDisplay blogData={blogPost} key={i}
+                                />
+                            </div>
                         ))}
 
                         {/* {blogData.map(({}) => (

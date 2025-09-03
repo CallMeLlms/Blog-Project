@@ -1,18 +1,20 @@
 "use client"
+import ModalSelectBlog from "./ModalSelectBlog"
+
 
 
 export default function CardDisplay ({blogData} : any) {
 
-    const handleOnClickModal = () => {
-        alert("They all maybe sadd")
-    }
+    // const handleOnClickModal = () => {
+    //     alert("They all maybe sadd")
+    // }
 
     return (
         <>
             <div className="relative cursor-pointer hover:scale-104 duration-500"
-            onClick={() => {
-                handleOnClickModal()
-            }}
+            // onClick={() => {
+            //     handleOnClickModal()
+            // }}
             >
                 <div className="
                 w-[300px] h-auto 
