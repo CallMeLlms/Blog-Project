@@ -1,5 +1,14 @@
+"use client"
+import { BlogDataTypes, SectionTypes } from '../blogsCreated/page';
 
-export default function ModalSelectBlog({ isOpen, blogData, onClose }: any) {
+type BlogModalProps = {
+    blogData: BlogDataTypes | null; 
+    onClose: () => void;
+    onSave?: () => Promise<void>;  
+    isOpen: boolean;
+};
+
+export default function ModalSelectBlog({ isOpen, blogData, onClose }: BlogModalProps) {
 
     if (!isOpen || !blogData) {
         return null
@@ -24,7 +33,7 @@ export default function ModalSelectBlog({ isOpen, blogData, onClose }: any) {
                                 <p className="font-open text-[24px] font-semibold text-white">{blogData.introduction}</p>
                             </div>
 
-                            {blogData.sections.map((item: any, index: any) => (
+                            {blogData.sections.map((item: SectionTypes, index: number) => (
                                 <div className=""
                                     key={index}
                                 >

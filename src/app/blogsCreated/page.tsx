@@ -6,12 +6,27 @@ import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
 import ModalSelectBlog from "../component/ModalSelectBlog";
 
+export type SectionTypes = {
+    heading: string;
+    content: string;
+};
+
+export type BlogDataTypes = {
+    id: number;
+    created_at?: string;
+    user_blog_creator: string;
+    title: string;
+    introduction: string;
+    sections: SectionTypes[]; 
+    conclusion: string;       
+};
+
 
 export default function BlogsCreated() {
 
     // Change later
-    const [blogData, setBlogData] = useState<any[]>([]);
-    const [selectedBlog, setSelectedBlog] = useState(null);
+    const [blogData, setBlogData] = useState<BlogDataTypes[]>([]);
+    const [selectedBlog, setSelectedBlog] = useState<BlogDataTypes | null>(null);
 
     const [isOpen, setIsOpen] = useState(false);
 
@@ -24,7 +39,6 @@ export default function BlogsCreated() {
                 const { data, error: dbError } = await supabase
                     .from('blog_table')
                     .select('*')
-                // .single();
 
                 if (dbError) {
                     throw dbError
@@ -72,7 +86,7 @@ export default function BlogsCreated() {
                     <div className="flex flex-row gap-6 flex-wrap justify-evenly p-2">
 
 
-                        {blogData.map((blogPost, i) => (
+                        {blogData.map((blogPost : BlogDataTypes, i : number) => (
                             <div
                                 key={i}
                                 onClick={() => {
@@ -82,6 +96,7 @@ export default function BlogsCreated() {
                             >
                                 <CardDisplay blogData={blogPost} key={i}
                                 />
+                                
                             </div>
                         ))}
 
