@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import NavBar from "../(navbar)/page"
 import ModalGenerate from "../component/ModalGenerate";
 import { ArrowRight } from 'lucide-react';
@@ -9,13 +9,20 @@ import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import CheckLoginModal from "../component/CheckLogin";
+import Loader from "../component/Loader";
 
-
+type AiRespond = {
+  introduction: string;
+  conclusion: string;
+  sections: string[];  
+};
 
 
 export default function Blogs() {
 
     const router = useRouter();
+
+    const [blogLoading, setBlogLoading] = useState(false);
 
     const [blogTitle, setBlogTitle] = useState("");
 
@@ -42,11 +49,7 @@ export default function Blogs() {
 
     const [sectionFormatted, setSectionFormatted] = useState([]);
 
-    // useEffect(() => {
-    //     if(sectionFormatted) {
-    //         console.log(sectionFormatted);
-    //     }
-    // },)
+
 
     // PASS THIS TO CREATE MODAL
     const [isUserLogin, setIsUserLogin] = useState(false);
@@ -69,14 +72,20 @@ export default function Blogs() {
 
     }
 
+    // Delayed await function
+    useEffect(() => {
+        if (introductionFormatted && sectionFormatted && conclusionFormatted) {
+            console.log(`${introductionFormatted} || ${sectionFormatted} || ${conclusionFormatted}`)
+        }
+    }, [introductionFormatted, sectionFormatted, conclusionFormatted])
 
     const handleSaveBlog = async () => {
         const supabase = createClient();
 
-        const {data:  {user }} = await supabase.auth.getUser();
-
+        const {data: { user }} = await supabase.auth.getUser();
         
-        if(user && blogTitle && introductionFormatted && sectionFormatted && conclusionFormatted && generateRespond) {
+        // save to supabase
+        if(user && blogTitle && introductionFormatted && sectionFormatted && conclusionFormatted) {
             const {data, error} = await supabase
             .from('blog_table')
             .insert([
@@ -99,6 +108,7 @@ export default function Blogs() {
     }
 
 
+    // Handle add contents, i think this should probably a component
     const handleCategory = (index: number) => {
         const category = filterCategory[index];
         setCategoryItems(prev => [...prev, category])
@@ -114,8 +124,11 @@ export default function Blogs() {
     const handlePrompt = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-
+        setBlogLoading(true)
+        
+        
         try {
+            // Generate ai respond
             const response = await fetch('/api/ai', {
                 method: 'POST',
                 headers: {
@@ -143,14 +156,17 @@ export default function Blogs() {
             }
         } catch (err) {
             console.error("Network error", err)
+        } finally {
+            setBlogLoading(false)
         }
 
     }
 
-    // CHECK USER IF LOGGIN
+ 
 
     return (
         <section className="bg-gradient-to-bl from-gray-50 to-slate-600 relative">
+
 
             <div
                 className="absolute inset-0 z-0 pointer-events-none"
@@ -174,15 +190,21 @@ export default function Blogs() {
                 onClose={() => setIsUserLogin(false)}
             />
 
+            <Loader
+                loading={blogLoading}
+            />
 
             <ModalGenerate
                 aiRespond={generateRespond}
                 isOpen={displayModal}
                 onClose={() => setDisplayModal(false)}
                 onSave={handleSaveBlog}
-                formatConclusionRespond={setConclusionFormatted}
-                formatIntroductionRespond={setIntroductionFormatted}
-                formatSectionRespond={setSectionFormatted}
+
+                formattedRespond={(res : any) => {
+                    setConclusionFormatted(res.conclusion)
+                    setIntroductionFormatted(res.introduction)
+                    setSectionFormatted(res.sections)
+                }}
             />
 
 
@@ -312,9 +334,6 @@ export default function Blogs() {
 
 
                         </>)}
-
-                    {/* {generateRespond && <><p>{generateRespond}</p></>} */}
-
                 </div>
             </div>
         </section>

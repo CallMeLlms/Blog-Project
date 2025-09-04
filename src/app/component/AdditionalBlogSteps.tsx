@@ -1,8 +1,9 @@
+
 import { useState } from "react"
 import { ArrowLeft } from 'lucide-react';
 
 type blogNextStep = {
-    nextBlogStep: boolean | null;
+    nextBlogStep: null;
 }
 
 // Change any later
@@ -22,7 +23,7 @@ export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAi
                             Additional Content
                         </label>
                         <textarea
-                            className="w-full border-stone-200 border-2 outline:none p-2 rounded-xl resize-none text-white"
+                            className="w-full border-stone-200 border-2 outline:none p-2 rounded-xl resize-none text-white focus:outline-none"
                             placeholder="Extra Additional Content"
                             rows={4}
                             value={blogAdditionalContent}
@@ -38,7 +39,7 @@ export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAi
                             Ai instructions
                         </label>
                         <textarea
-                            className="w-full border-stone-200 border-2 outline:none p-2 rounded-xl resize-none text-white"
+                            className="w-full border-stone-200 border-2 outline:none p-2 rounded-xl resize-none text-white focus:outline-none"
                             placeholder="Ai specific instructions"
                             rows={4}
                             value={aiInstructions}

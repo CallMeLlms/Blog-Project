@@ -34,7 +34,7 @@ export default function BlogsCreated() {
                 setBlogData(data || [])
             } catch (err) {
                 console.error("Erroe fetching ()" + err)
-            }
+            } 
         }
         retrieveBlogData();
     }, [])

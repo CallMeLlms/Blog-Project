@@ -21,8 +21,6 @@ export default function Home() {
       <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
         <NavBar />
       </div>
-      {/* CARD DISPLAY */}
-      {/* Do we need to create  */}
 
       <section className="Hero relative">
         <div className="flex justify-start items-end h-screen p-6
@@ -36,7 +34,6 @@ export default function Home() {
             text-[18px] md:text-2xl
             ">Generate random blogs using AI</p>
           </div>
-          {/* <CardDisplay /> */}
         </div>
       </section>
     </div>

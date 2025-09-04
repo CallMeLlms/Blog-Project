@@ -20,8 +20,6 @@ export default function CheckLoginModal({ isOpen, onClose }: loginModalType) {
 
     return (
         <>
-            {/* Test */}
-
             <div className="fixed inset-0 bg-[rgba(87,87,87,0.12)] bg-opacity-50 z-50 flex justify-center items-center
             bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0
             "
@@ -33,6 +31,7 @@ export default function CheckLoginModal({ isOpen, onClose }: loginModalType) {
                         <div className="h-[90%] overflow-hidden">
                             <p className="font-open text-[50px] font-semibold text-white">Sign in to generated a AI Blog</p>
                         </div>
+
                         <div className="flex justify-end w-full">
                             <button
                                 className="p-2 font-open bg-[rgba(39,39,39,0.08)] rounded-md cursor-pointer pr-6 pl-6 text-white border-white border-2

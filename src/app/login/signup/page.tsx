@@ -17,9 +17,6 @@ export default function SignUp() {
     const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        // Check for user already existed
-        // Add supabase auth or firebase auth for project
-
         if (userPassword !== userPasswordConfirm) {
             setSignUpError("Passwords do not match");
             return;
@@ -27,16 +24,32 @@ export default function SignUp() {
 
         const supabase = createClient()
 
-        const { error } = await supabase.auth.signUp({
+        const { error, data } = await supabase.auth.signUp({
             email: userEmail,
             password: userPassword,
         });
-        
+
+        const user = data.user;
+        const session = data.session;
+
+        if (user && session) {
+            const { error: sessionError } = await supabase
+                .from('public_session_table')
+                .insert([
+                    {
+                        user_id: user.id,
+                    }
+                ])
+            if (sessionError) {
+                console.error("Session insert failed" + sessionError.message)
+            }
+        }
+
         if (error) {
             setSignUpError(error.message);
         } else {
             alert("Sign up correct")
-            
+
             setTimeout(() => {
                 router.push('/login/signin')
             }, 1000);
@@ -67,9 +80,9 @@ export default function SignUp() {
 
                 {/* Error message display */}
                 {signUpError && (
-                  <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">
-                    {signUpError}
-                  </div>
+                    <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">
+                        {signUpError}
+                    </div>
                 )}
 
                 <form className="space-y-5"
@@ -116,7 +129,7 @@ export default function SignUp() {
                     Already have an account?{' '}
                     <Link href="/login/signin" className="text-white hover:underline font-open font-medium">Sign In</Link>
                 </p>
-                
+
             </div>
         </div>
     )
