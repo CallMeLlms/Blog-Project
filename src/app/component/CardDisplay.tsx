@@ -1,9 +1,12 @@
 "use client"
-import ModalSelectBlog from "./ModalSelectBlog"
+import {BlogDataTypes} from '../blogsCreated/page'
+
+type BlogModalProps ={
+    blogData: BlogDataTypes | null; 
+}
 
 
-
-export default function CardDisplay ({blogData} : any) {
+export default function CardDisplay ({blogData} : BlogModalProps) {
 
     // const handleOnClickModal = () => {
     //     alert("They all maybe sadd")
@@ -30,7 +33,7 @@ export default function CardDisplay ({blogData} : any) {
                         text-2xl font-black text-white
                         ">
                             {/* Title */}
-                            {blogData.title}
+                            {blogData?.title}
                         </h1>
                     </div>
                     
@@ -38,7 +41,7 @@ export default function CardDisplay ({blogData} : any) {
                     <div className="mt-4">
                         <p className="font-open text-white">
                             {/* Introduction catch */}
-                            {blogData.introduction}
+                            {blogData?.introduction}
                         </p>
                     </div>
                 </div>
