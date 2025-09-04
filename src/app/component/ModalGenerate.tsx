@@ -1,20 +1,27 @@
 "use client"
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-
-//  fix later
-type SectionItem = {
-  heading: string;
-  content: string;
-};
-
-type modalTypes = {
-    aiRespond: string | null,
-    isOpen: boolean,
-    onClose: () => void
+type SectionTypes = {
+    heading: string,
+    content: string
 }
 
-export default function ModalGenerate({ aiRespond, isOpen, onClose, onSave, formattedRespond}: any) {
+type AiRespond = {
+    title: string,
+    introduction: string,
+    sections: SectionTypes[],
+    conclusion: string,
+}
+
+type ModalGeneratePropTypes = {
+    aiRespond: AiRespond | null,
+    isOpen: boolean | null,
+    formattedRespond: (res: AiRespond) => void;
+    onClose: () => void
+    onSave: () => Promise<void>
+}
+
+export default function ModalGenerate({ aiRespond, isOpen, onClose, onSave, formattedRespond}: ModalGeneratePropTypes) {
 
     useEffect(() => {
         if(aiRespond) {
@@ -46,7 +53,7 @@ export default function ModalGenerate({ aiRespond, isOpen, onClose, onSave, form
                     <h1 className="text-4xl font-bold font-open">{aiRespond?.title}</h1>
                     <p className="font-open whitespace-pre-wrap">{aiRespond?.introduction}</p>
 
-                    {aiRespond?.sections?.map((sec: SectionItem, i: number) => (
+                    {aiRespond?.sections?.map((sec: SectionTypes, i: number) => (
                         <div key={i}
                             className="whitespace-pre-wrap break-words"
                         >

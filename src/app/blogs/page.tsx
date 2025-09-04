@@ -11,16 +11,19 @@ import { useRouter } from "next/navigation";
 import CheckLoginModal from "../component/CheckLogin";
 import Loader from "../component/Loader";
 
-type AiRespond = {
-  introduction: string;
-  conclusion: string;
-  sections: string[];  
-};
+type SectionTypes = {
+    heading: string,
+    content: string
+} 
 
+type AiRespond = {
+    title: string,
+    introduction: string,
+    sections: SectionTypes[],
+    conclusion: string,
+}
 
 export default function Blogs() {
-
-    const router = useRouter();
 
     const [blogLoading, setBlogLoading] = useState(false);
 
@@ -28,7 +31,7 @@ export default function Blogs() {
 
     const [displayModal, setDisplayModal] = useState(false);
 
-    const [generateRespond, setGenerateRespond] = useState<string | null>(null);
+    const [generateRespond, setGenerateRespond] = useState<AiRespond | null>(null);
 
     const [filterCategory, setFilterCategory] = useState(["General", "Techy", "Business", "Emotional",]);
 
@@ -47,7 +50,7 @@ export default function Blogs() {
 
     const [conclusionFormatted, setConclusionFormatted] = useState("");
 
-    const [sectionFormatted, setSectionFormatted] = useState([]);
+    const [sectionFormatted, setSectionFormatted] = useState<SectionTypes[]>([]);
 
 
 
@@ -79,7 +82,7 @@ export default function Blogs() {
         }
     }, [introductionFormatted, sectionFormatted, conclusionFormatted])
 
-    const handleSaveBlog = async () => {
+    const handleSaveBlog = async (): Promise<void> => {
         const supabase = createClient();
 
         const {data: { user }} = await supabase.auth.getUser();
@@ -200,7 +203,7 @@ export default function Blogs() {
                 onClose={() => setDisplayModal(false)}
                 onSave={handleSaveBlog}
 
-                formattedRespond={(res : any) => {
+                formattedRespond={(res : AiRespond) => {
                     setConclusionFormatted(res.conclusion)
                     setIntroductionFormatted(res.introduction)
                     setSectionFormatted(res.sections)
