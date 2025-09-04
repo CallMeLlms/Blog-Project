@@ -31,7 +31,7 @@ export async function sessionMiddleware(req: NextRequest) {
         if (expiresAt <= now) {
             res.headers.set("X-Session-Expired", "true")
         } else {
-            res.headers.set("X-Session-Expired", "")
+            res.headers.set("X-Session-Expired", "false")
         }
     }
 

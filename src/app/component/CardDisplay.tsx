@@ -37,7 +37,6 @@ export default function CardDisplay ({blogData} : BlogModalProps) {
                         </h1>
                     </div>
                     
-
                     <div className="mt-4">
                         <p className="font-open text-white">
                             {/* Introduction catch */}
