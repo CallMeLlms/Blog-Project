@@ -41,9 +41,9 @@ export default function Blogs() {
     const [nextStep, setNextStep] = useState(false);
 
     // Return instructions
-    const [aiInstructions, setAiBlogInstructions] = useState("");
+    const [aiInstructions, setAiBlogInstructions] = useState<string>("");
 
-    const [blogAdditionalContent, setBlogAdditionalContent] = useState("");
+    const [blogAdditionalContent, setBlogAdditionalContent] = useState<string>("");
 
     // FORMATTED RESPOND 
     const [introductionFormatted, setIntroductionFormatted] = useState("");
@@ -75,13 +75,6 @@ export default function Blogs() {
 
     }
 
-    // Delayed await function
-    useEffect(() => {
-        if (introductionFormatted && sectionFormatted && conclusionFormatted) {
-            console.log(`${introductionFormatted} || ${sectionFormatted} || ${conclusionFormatted}`)
-        }
-    }, [introductionFormatted, sectionFormatted, conclusionFormatted])
-
     const handleSaveBlog = async (): Promise<void> => {
         const supabase = createClient();
 
@@ -93,7 +86,6 @@ export default function Blogs() {
             .from('blog_table')
             .insert([
                 {
-                    // user_blog_creator: user.id,
                     title: blogTitle,
                     introduction: introductionFormatted,
                     sections: sectionFormatted, 
@@ -124,7 +116,7 @@ export default function Blogs() {
         setCategoryItems(prev => prev.filter((_, i) => i !== index))
     }
 
-    const handlePrompt = async (e: React.FormEvent<HTMLFormElement>) => {
+    const handlePrompt = async (e: React.FormEvent<HTMLFormElement>) : Promise<void> => {
         e.preventDefault();
 
         setBlogLoading(true)

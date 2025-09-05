@@ -5,7 +5,6 @@ type BlogModalProps ={
     blogData: BlogDataTypes | null; 
 }
 
-
 export default function CardDisplay ({blogData} : BlogModalProps) {
 
     // const handleOnClickModal = () => {

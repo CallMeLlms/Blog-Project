@@ -2,9 +2,6 @@
 import { useState } from "react"
 import { ArrowLeft } from 'lucide-react';
 
-type blogNextStep = {
-    nextBlogStep: null;
-}
 
 // Change any later
 export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAiBlogInstructions, blogAdditionalContent, setBlogAdditionalContent, handlePrompt }: any) {
