@@ -3,8 +3,17 @@ import { useState } from "react"
 import { ArrowLeft } from 'lucide-react';
 
 
+type AdditionalBlogStepsPropsTyoes = {
+    setNextStep: React.Dispatch<React.SetStateAction<boolean>>
+    aiInstructions: string
+    setAiBlogInstructions: React.Dispatch<React.SetStateAction<string>>
+    blogAdditionalContent: string
+    setBlogAdditionalContent: React.Dispatch<React.SetStateAction<string>>
+    handlePrompt: (e: React.FormEvent<HTMLFormElement>) => Promise<void>
+}
+
 // Change any later
-export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAiBlogInstructions, blogAdditionalContent, setBlogAdditionalContent, handlePrompt }: any) {
+export default function AdditionalBlogSteps({ setNextStep, aiInstructions, setAiBlogInstructions, blogAdditionalContent, setBlogAdditionalContent, handlePrompt }: AdditionalBlogStepsPropsTyoes) {
 
     return (
         <>
