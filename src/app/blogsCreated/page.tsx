@@ -1,6 +1,6 @@
 "use client"
 
-import NavBar from "@/app/(navbar)/page"
+import NavBar from "@/app/component/NavBar"
 import CardDisplay from "@/app/component/CardDisplay"
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";

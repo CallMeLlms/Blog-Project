@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import NavBar from "../(navbar)/page"
+import NavBar from "../component/NavBar"
 import ModalGenerate from "../component/ModalGenerate";
 import { ArrowRight } from 'lucide-react';
 import { X } from 'lucide-react';
@@ -38,7 +38,7 @@ export default function Blogs() {
     const [categoryItems, setCategoryItems] = useState<string[]>([]);
 
     // NEXT STEP PAGE LOGIC
-    const [nextStep, setNextStep] = useState(false);
+    const [nextStep, setNextStep] = useState<boolean>(false);
 
     // Return instructions
     const [aiInstructions, setAiBlogInstructions] = useState<string>("");

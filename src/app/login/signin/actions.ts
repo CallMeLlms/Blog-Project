@@ -1,17 +1,7 @@
-"use server";
+"use server"
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
-
-// 1. Define the proper state type
-export type LoginState = {
-  message?: string;   // <-- add this
-  success?: boolean;
-};
-
-// fucking typescript bitching
-
-// 2. Initial state
-export const initialState: LoginState = { message: "" };
+import { LoginState } from "../loginTypes";
 
 // 3. Server action
 export async function login(

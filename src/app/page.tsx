@@ -1,4 +1,4 @@
-import NavBar from "./(navbar)/page";
+import NavBar from "./component/NavBar";
 export default function Home() {
 
 
