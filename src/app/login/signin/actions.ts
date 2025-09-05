@@ -2,44 +2,49 @@
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 
+// 1. Define the proper state type
+export type LoginState = {
+  message?: string;   // <-- add this
+  success?: boolean;
+};
 
-export async function login (prevState: any, formData: FormData) {
+// fucking typescript bitching
 
-    const email = formData.get('email') as string;
-    // FIX 1: Get 'password' from formData, not 'email'
-    const password = formData.get('password') as string;
-    const supabase = await createClient()
+// 2. Initial state
+export const initialState: LoginState = { message: "" };
 
-    const {data, error} = await supabase.auth.signInWithPassword({
-        email,
-        password,
-    })
+// 3. Server action
+export async function login(
+  prevState: LoginState,
+  formData: FormData
+): Promise<LoginState> {
+  const email = formData.get("email") as string;
+  const password = formData.get("password") as string;
+  const supabase = await createClient();
 
-    // FIX 2: Corrected the error handling logic
-    if (error || !data.user) {
-        return { message: "Could not authenticate user. Please check your credentials." }
-    }
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
 
-    // The check above guarantees 'data.user' exists, so we can proceed.
-    const user = data.user
+  if (error || !data.user) {
+    return { message: "Could not authenticate user. Please check your credentials." };
+  }
 
-    await supabase
-        .from('public_session_table')
-        .update({ active: false })
-        .eq('user_id', user.id);
+  const user = data.user;
 
-    const { error: sessionError } = await supabase
-        .from('public_session_table')
-        .insert({ user_id: user.id });
+  await supabase.from("public_session_table").update({ active: false }).eq("user_id", user.id);
 
-    if (sessionError) {
-        console.error("Failed to create custom session:", sessionError);
-        await supabase.auth.signOut();
-        return { message: 'Server error: Could not create user session.' };
-    }
+  const { error: sessionError } = await supabase
+    .from("public_session_table")
+    .insert({ user_id: user.id });
 
-    // On success, redirect.
-    redirect('/');
-    
+  if (sessionError) {
+    console.error("Failed to create custom session:", sessionError);
+    await supabase.auth.signOut();
+    return { message: "Server error: Could not create user session." };
+  }
+
+  // Success → redirect
+  redirect("/");
 }
-

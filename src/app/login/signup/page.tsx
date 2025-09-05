@@ -126,8 +126,8 @@ export default function SignUp() {
 
 
                 <p className="mt-6 text-center text-sm text-white">
-                    Already have an account?{' '}
-                    <Link href="/login/signin" className="text-white hover:underline font-open font-medium">Sign In</Link>
+                    {"Already have an account?"}
+                    <Link href="/login/signin" className="text-white hover:underline font-open font-medium"> Sign In</Link>
                 </p>
 
             </div>
