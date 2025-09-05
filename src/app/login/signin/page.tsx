@@ -57,8 +57,8 @@ export default function SignIn() {
                     </form>
 
                     <p className="mt-6 text-center text-sm text-white">
-                        Don't have an account?{' '}
-                        <a href="/login/signup" className="text-white hover:underline font-open font-medium">Sign Up</a>
+                        {"Don't have an account"}
+                        <a href="/login/signup" className="text-white hover:underline font-open font-medium"> Sign Up</a>
                     </p>
                 </div>
             </div>
