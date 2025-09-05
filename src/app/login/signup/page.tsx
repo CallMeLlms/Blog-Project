@@ -124,12 +124,14 @@ export default function SignUp() {
                     >Sign Up</button>
                 </form>
 
-
-                <p className="mt-6 text-center text-sm text-white">
-                    {"Already have an account?"}
+                <div className="flex flex-col justify-center">
+                    <p className="mt-6 text-sm text-white">
+                        Already have a account? 
+                        
+                    </p>
                     <Link href="/login/signin" className="text-white hover:underline font-open font-medium"> Sign In</Link>
-                </p>
 
+                </div>
             </div>
         </div>
     )
