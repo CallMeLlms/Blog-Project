@@ -99,8 +99,6 @@ export default function BlogsCreated() {
                                 
                             </div>
                         ))}
-
-
                     </div>
                 </div>
             </section>
