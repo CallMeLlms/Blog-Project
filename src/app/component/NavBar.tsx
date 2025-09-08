@@ -21,7 +21,7 @@ export default function NavBar() {
             {/* Logo/Brand */}
             <div className="flex-1">
                 <Link href="/" className="text-white font-regular font-open tracking-wide lg:text-xl sm:text-lg text-sm">
-                    BloggyAI
+                    BlogGemi
                 </Link>
             </div>
 
