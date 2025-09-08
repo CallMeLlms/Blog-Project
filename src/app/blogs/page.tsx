@@ -157,7 +157,6 @@ export default function Blogs() {
 
     }
 
- 
 
     return (
         <section className="bg-gradient-to-bl from-gray-50 to-slate-600 relative">
