@@ -44,7 +44,7 @@ export default function BlogsCreated() {
                     throw dbError
                 }
 
-                console.log(data)
+                // console.log(data)
                 setBlogData(data || [])
             } catch (err) {
                 console.error("Erroe fetching ()" + err)
