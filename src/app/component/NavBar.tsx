@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Menu } from 'lucide-react';
 import { useState } from "react";
+import { motion } from "motion/react";
 
 export default function NavBar() {
 
@@ -16,7 +17,12 @@ export default function NavBar() {
 
     // TODO L4TER
     return (
-        <nav className={`bg-[rgba(41,41,41,0.32)] w-full flex items-center h-16 px-6 rounded-2xl border-white border-2 shadow-[1px_3px_8px_3px_rgba(0,_0,_0,_0.1)]`}>
+        <motion.nav className={`bg-[rgba(41,41,41,0.32)] w-full flex items-center h-16 px-6 rounded-2xl border-white border-2 shadow-[1px_3px_8px_3px_rgba(0,_0,_0,_0.1)]`}
+            initial={{ opacity: 0, y: -10, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{once: true}}
+            transition={{ duration: 1.2, ease: 'easeInOut' }}
+        >
 
             {/* Logo/Brand */}
             <div className="flex-1">
@@ -65,6 +71,6 @@ export default function NavBar() {
             }
 
 
-        </nav>
+        </motion.nav>
     )
 } 
