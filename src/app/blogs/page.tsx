@@ -102,7 +102,6 @@ export default function Blogs() {
         }
     }
 
-
     // Handle add contents, i think this should probably a component
     const handleCategory = (index: number) => {
         const category = filterCategory[index];

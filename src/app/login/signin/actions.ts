@@ -1,4 +1,4 @@
-"use server"
+"use server";
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import { LoginState } from "../loginTypes";
@@ -18,12 +18,17 @@ export async function login(
   });
 
   if (error || !data.user) {
-    return { message: "Could not authenticate user. Please check your credentials." };
+    return {
+      message: "Could not authenticate user. Please check your credentials.",
+    };
   }
 
   const user = data.user;
 
-  await supabase.from("public_session_table").update({ active: false }).eq("user_id", user.id);
+  await supabase
+    .from("public_session_table")
+    .update({ active: false })
+    .eq("user_id", user.id);
 
   const { error: sessionError } = await supabase
     .from("public_session_table")

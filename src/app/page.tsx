@@ -21,7 +21,6 @@ export default function Home() {
       <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
         <NavBar />
       </div>
-
       <section className="Hero relative">
         <div className="flex justify-start items-end h-screen p-6
         lg:p-16
@@ -29,7 +28,7 @@ export default function Home() {
           <div className="h-auto w-auto mb-15">
             <h1 className=" font-roboto font-thin text-white            
             lg:text-[120px] md:text-[60px] text-[30px]
-            ">Welcome to BloggyGemi</h1>
+            ">Welcome to BlogGemi</h1>
             <p className="lg:text-4xl font-roboto font-thin text-white
             text-[18px] md:text-2xl
             ">Generate random blogs using AI</p>
