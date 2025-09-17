@@ -1,7 +1,7 @@
 "use client"
 import { useFormState } from "react-dom";
 import { login } from "./actions"; // Import the server action
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 const initialState = {
     message: "",
@@ -13,7 +13,6 @@ export default function SignIn() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-bl from-gray-50 to-slate-600
         ">
-
                 <div
                     className="absolute inset-0 z-0 pointer-events-none"
                     style={{
@@ -27,6 +26,7 @@ export default function SignIn() {
                     }}
                 />
 
+           
                 <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 
                 shadow-lg rounded-lg p-8 w-full max-w-md border-2 border-white
                 
@@ -53,7 +53,8 @@ export default function SignIn() {
                         </div>
                         <button type="submit" className="w-full font-open bg-[rgba(53,53,53,0.13)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 border-white border-2 text-white py-2 rounded-md
                         hover:bg-[rgba(194,194,194,0.25)] duration-300
-                        ">Sign In</button>
+                        "
+                        >Sign In</button>
                     </form>
 
                     <p className="mt-6 text-center text-sm text-white">

@@ -205,8 +205,6 @@ export default function Blogs() {
                 }}
             />
 
-
-
             <div className=" min-h-screen w-full flex justify-center items-center">
 
                 <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 shadow-lg rounded-lg 
