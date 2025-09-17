@@ -14,7 +14,7 @@ import Loader from "../component/Loader";
 type SectionTypes = {
     heading: string,
     content: string
-} 
+}
 
 type AiRespond = {
     title: string,
@@ -78,26 +78,32 @@ export default function Blogs() {
     const handleSaveBlog = async (): Promise<void> => {
         const supabase = createClient();
 
-        const {data: { user }} = await supabase.auth.getUser();
-        
+        const { data: { user } } = await supabase.auth.getUser();
+
         // save to supabase
-        if(user && blogTitle && introductionFormatted && sectionFormatted && conclusionFormatted) {
-            const {data, error} = await supabase
-            .from('blog_table')
-            .insert([
-                {
-                    title: blogTitle,
-                    introduction: introductionFormatted,
-                    sections: sectionFormatted, 
-                    conclusion: conclusionFormatted,
-                },
-            ])
-            .select();
+        if (user && blogTitle && introductionFormatted && sectionFormatted && conclusionFormatted) {
+            const { data, error } = await supabase
+                .from('blog_table')
+                .insert([
+                    {
+                        title: blogTitle,
+                        introduction: introductionFormatted,
+                        sections: sectionFormatted,
+                        conclusion: conclusionFormatted,
+                    },
+                ])
+                .select();
+
 
             if (error) {
                 console.error("error saving blog", error)
+                alert("")
             } else {
                 console.log("Blog Saved successfully")
+                setTimeout(() => {
+                    alert("Blog Saved")
+                    setDisplayModal(false)
+                }, 1000)
             }
         }
     }
@@ -115,12 +121,12 @@ export default function Blogs() {
         setCategoryItems(prev => prev.filter((_, i) => i !== index))
     }
 
-    const handlePrompt = async (e: React.FormEvent<HTMLFormElement>) : Promise<void> => {
+    const handlePrompt = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
 
         setBlogLoading(true)
-        
-        
+
+
         try {
             // Generate ai respond
             const response = await fetch('/api/ai', {
@@ -193,7 +199,7 @@ export default function Blogs() {
                 onClose={() => setDisplayModal(false)}
                 onSave={handleSaveBlog}
 
-                formattedRespond={(res : AiRespond) => {
+                formattedRespond={(res: AiRespond) => {
                     setConclusionFormatted(res.conclusion)
                     setIntroductionFormatted(res.introduction)
                     setSectionFormatted(res.sections)

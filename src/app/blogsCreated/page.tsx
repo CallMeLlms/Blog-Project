@@ -73,18 +73,15 @@ export default function BlogsCreated() {
                 <NavBar />
             </div>
 
-
             {/* BLOG DISPLAY MODAL */}
             <ModalSelectBlog
                 isOpen={isOpen}
                 blogData={selectedBlog}
                 onClose={() => setIsOpen(false)}
             />
-
             <section className="Content relative overflow-y-auto h-screen pt-46">
                 <div className="inline-block">
                     <div className="flex flex-row gap-6 flex-wrap justify-evenly p-2 grow-1">
-
 
                         {blogData.map((blogPost : BlogDataTypes, i : number) => (
                             <div
