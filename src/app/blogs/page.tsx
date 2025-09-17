@@ -63,18 +63,13 @@ export default function Blogs() {
 
         const { data: { session } } = await supabase.auth.getSession()
 
-
-        if (!blogTitle) {
-            alert("Blog Title Required")
-        } else {
-          if (!session) {
+        if (!session) {
             setIsUserLogin(true);
             console.log("user not logged in")
-            } else {
-                setIsUserLogin(false);
-                console.log(`user Login`)
-                setNextStep(true);
-            }
+        } else {
+            setIsUserLogin(false);
+            console.log(`user Login`)
+            setNextStep(true);
         }
     }
 
@@ -110,12 +105,6 @@ export default function Blogs() {
         } else {
             alert("Blog Title Required")
         }
-    }
-
-    // ----
-
-    const handleNextStep = () => {
-        
     }
 
     // Handle add contents, i think this should probably a component
@@ -330,7 +319,11 @@ export default function Blogs() {
                                                 flex self-center hover:bg-[rgba(243,243,243,0.13)] hover:backdrop-blur-sm duration-300
                                             "
                                         onClick={() => {
-                                            handleCheckUser()
+                                            if (!blogTitle) {
+                                                alert("Blog Title Required")
+                                            } else {
+                                                handleCheckUser()
+                                            }
                                         }}
                                     >
                                         Next
