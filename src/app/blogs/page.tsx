@@ -63,16 +63,19 @@ export default function Blogs() {
 
         const { data: { session } } = await supabase.auth.getSession()
 
-        if (!session) {
+
+        if (!blogTitle) {
+            alert("Blog Title Required")
+        } else {
+          if (!session) {
             setIsUserLogin(true);
             console.log("user not logged in")
-
-        } else {
-            setIsUserLogin(false);
-            console.log(`user Login`)
-            setNextStep(true);
+            } else {
+                setIsUserLogin(false);
+                console.log(`user Login`)
+                setNextStep(true);
+            }
         }
-
     }
 
     const handleSaveBlog = async (): Promise<void> => {
@@ -94,7 +97,6 @@ export default function Blogs() {
                 ])
                 .select();
 
-
             if (error) {
                 console.error("error saving blog", error)
                 alert("")
@@ -105,7 +107,15 @@ export default function Blogs() {
                     setDisplayModal(false)
                 }, 1000)
             }
+        } else {
+            alert("Blog Title Required")
         }
+    }
+
+    // ----
+
+    const handleNextStep = () => {
+        
     }
 
     // Handle add contents, i think this should probably a component
