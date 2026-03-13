@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
+const inter = Inter({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
 
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "BlogGen | Generate Blog with AI",
-  description: "Small fun project created in next.js",
+  title: "Bloggemi — AI-Powered Blog Generator",
+  description:
+    "Generate beautifully structured blog posts with AI. Create, preview, and save blogs in seconds with Bloggemi.",
+  keywords: ["AI", "blog", "generator", "writing", "content creation"],
 };
 
 export default function RootLayout({
@@ -24,13 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en"
-    >
-{/* className={`${geistSans.variable} ${geistMono.variable} antialiased`} */}
-      <body
-      >
-        {children}
-      </body>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="antialiased overflow-x-hidden">{children}</body>
     </html>
   );
 }

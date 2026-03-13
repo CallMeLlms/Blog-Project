@@ -1,341 +1,290 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import NavBar from "../component/NavBar"
-import ModalGenerate from "../component/ModalGenerate";
-import { ArrowRight } from 'lucide-react';
-import { X } from 'lucide-react';
-import AdditionalBlogSteps from "../component/AdditionalBlogSteps";
-import { createClient } from "@/utils/supabase/client";
-import { useRouter } from "next/navigation";
-import CheckLoginModal from "../component/CheckLogin";
-import Loader from "../component/Loader";
+import { useState } from "react";
+import { ArrowRight, ArrowLeft, Sparkles } from "lucide-react";
+import PageWrapper from "../components/ui/PageWrapper";
+import Button from "../components/ui/Button";
+import Input from "../components/ui/Input";
+import Textarea from "../components/ui/Textarea";
+import Badge from "../components/ui/Badge";
+import Modal from "../components/ui/Modal";
+import Loader from "../components/ui/Loader";
+import { AiRespond, SectionTypes } from "@/types/blog";
+import { saveBlog } from "@/lib/blog-store";
 
-type SectionTypes = {
-    heading: string,
-    content: string
-}
-
-type AiRespond = {
-    title: string,
-    introduction: string,
-    sections: SectionTypes[],
-    conclusion: string,
-}
+const CATEGORIES = ["General", "Techy", "Business", "Emotional"];
 
 export default function Blogs() {
+  // Form state
+  const [blogTitle, setBlogTitle] = useState("");
+  const [availableCategories, setAvailableCategories] = useState(CATEGORIES);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [step, setStep] = useState<1 | 2>(1);
 
-    const [blogLoading, setBlogLoading] = useState(false);
+  // Step 2 state
+  const [additionalContent, setAdditionalContent] = useState("");
+  const [aiInstructions, setAiInstructions] = useState("");
 
-    const [blogTitle, setBlogTitle] = useState("");
+  // Generation state
+  const [isLoading, setIsLoading] = useState(false);
+  const [generatedBlog, setGeneratedBlog] = useState<AiRespond | null>(null);
+  const [showPreview, setShowPreview] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
 
-    const [displayModal, setDisplayModal] = useState(false);
+  // Category management
+  const addCategory = (cat: string) => {
+    setSelectedCategories((prev) => [...prev, cat]);
+    setAvailableCategories((prev) => prev.filter((c) => c !== cat));
+  };
 
-    const [generateRespond, setGenerateRespond] = useState<AiRespond | null>(null);
+  const removeCategory = (cat: string) => {
+    setAvailableCategories((prev) => [...prev, cat]);
+    setSelectedCategories((prev) => prev.filter((c) => c !== cat));
+  };
 
-    const [filterCategory, setFilterCategory] = useState(["General", "Techy", "Business", "Emotional",]);
+  // Form validation
+  const canProceed = blogTitle.trim().length > 0;
 
-    const [categoryItems, setCategoryItems] = useState<string[]>([]);
+  // Generate blog
+  const handleGenerate = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setSaveMessage("");
 
-    // NEXT STEP PAGE LOGIC
-    const [nextStep, setNextStep] = useState<boolean>(false);
+    try {
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: {
+            title: blogTitle,
+            content: selectedCategories,
+            additionalBlogContent: additionalContent,
+            aiInstructions: aiInstructions,
+          },
+        }),
+      });
 
-    // Return instructions
-    const [aiInstructions, setAiBlogInstructions] = useState<string>("");
+      const data = await response.json();
 
-    const [blogAdditionalContent, setBlogAdditionalContent] = useState<string>("");
-
-    // FORMATTED RESPOND 
-    const [introductionFormatted, setIntroductionFormatted] = useState("");
-
-    const [conclusionFormatted, setConclusionFormatted] = useState("");
-
-    const [sectionFormatted, setSectionFormatted] = useState<SectionTypes[]>([]);
-
-
-
-    // PASS THIS TO CREATE MODAL
-    const [isUserLogin, setIsUserLogin] = useState(false);
-
-
-    const handleCheckUser = async () => {
-        const supabase = createClient();
-
-        const { data: { session } } = await supabase.auth.getSession()
-
-        if (!session) {
-            setIsUserLogin(true);
-            console.log("user not logged in")
-        } else {
-            setIsUserLogin(false);
-            console.log(`user Login`)
-            setNextStep(true);
-        }
+      if (response.ok) {
+        setGeneratedBlog(data.output);
+        setShowPreview(true);
+      } else {
+        console.error("Generation error:", data.error);
+        setSaveMessage("Failed to generate blog. Please try again.");
+      }
+    } catch (err) {
+      console.error("Network error:", err);
+      setSaveMessage("Network error. Please check your connection.");
+    } finally {
+      setIsLoading(false);
     }
+  };
 
-    const handleSaveBlog = async (): Promise<void> => {
-        const supabase = createClient();
+  // Save blog
+  const handleSave = () => {
+    if (!generatedBlog) return;
+    saveBlog(blogTitle, generatedBlog);
+    setSaveMessage("Blog saved successfully!");
+    setShowPreview(false);
 
-        const { data: { user } } = await supabase.auth.getUser();
+    // Reset form
+    setBlogTitle("");
+    setSelectedCategories([]);
+    setAvailableCategories(CATEGORIES);
+    setAdditionalContent("");
+    setAiInstructions("");
+    setStep(1);
+    setGeneratedBlog(null);
+  };
 
-        // save to supabase
-        if (user && blogTitle && introductionFormatted && sectionFormatted && conclusionFormatted) {
-            const { data, error } = await supabase
-                .from('blog_table')
-                .insert([
-                    {
-                        title: blogTitle,
-                        introduction: introductionFormatted,
-                        sections: sectionFormatted,
-                        conclusion: conclusionFormatted,
-                    },
-                ])
-                .select();
+  return (
+    <PageWrapper>
+      <Loader loading={isLoading} text="AI is crafting your blog..." />
 
-            if (error) {
-                console.error("error saving blog", error)
-                alert("")
-            } else {
-                console.log("Blog Saved successfully")
-                setTimeout(() => {
-                    alert("Blog Saved")
-                    setDisplayModal(false)
-                }, 1000)
-            }
-        } else {
-            alert("Blog Title Required")
-        }
-    }
+      {/* Preview Modal */}
+      <Modal
+        isOpen={showPreview}
+        onClose={() => setShowPreview(false)}
+        title="Generated Blog Preview"
+        maxWidth="max-w-4xl"
+      >
+        {generatedBlog && (
+          <div className="space-y-6">
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-base-100">
+              {generatedBlog.title}
+            </h2>
 
-    // Handle add contents, i think this should probably a component
-    const handleCategory = (index: number) => {
-        const category = filterCategory[index];
-        setCategoryItems(prev => [...prev, category])
-        setFilterCategory(prev => prev.filter((_, i) => i !== index));
-    };
+            <p className="font-body text-base-300 leading-relaxed">
+              {generatedBlog.introduction}
+            </p>
 
-    const handleRemoveCategory = (index: number) => {
-        const category = categoryItems[index];
-        setFilterCategory(prev => [...prev, category])
-        setCategoryItems(prev => prev.filter((_, i) => i !== index))
-    }
+            {generatedBlog.sections?.map((sec: SectionTypes, i: number) => (
+              <div key={i} className="space-y-2">
+                <h3 className="font-heading font-semibold text-lg text-base-200">
+                  {sec.heading}
+                </h3>
+                <p className="font-body text-base-400 leading-relaxed">
+                  {sec.content}
+                </p>
+              </div>
+            ))}
 
-    const handlePrompt = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
-        e.preventDefault();
+            <p className="font-body text-base-300 leading-relaxed italic">
+              {generatedBlog.conclusion}
+            </p>
 
-        setBlogLoading(true)
+            <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+              <Button
+                variant="ghost"
+                onClick={() => setShowPreview(false)}
+              >
+                Discard
+              </Button>
+              <Button variant="primary" onClick={handleSave}>
+                Save Blog
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
 
+      {/* ── Main Form ──────────────────────────────────────── */}
+      <div className="min-h-screen flex items-center justify-center px-4 py-24">
+        <div className="glass-card p-8 sm:p-10 w-full max-w-lg">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="font-heading font-bold text-2xl sm:text-3xl text-base-100 mb-2">
+              Generate your blog
+            </h1>
+            <p className="font-body text-sm text-base-400">
+              {step === 1
+                ? "Choose a title and categories"
+                : "Add details and instructions"}
+            </p>
+          </div>
 
-        try {
-            // Generate ai respond
-            const response = await fetch('/api/ai', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    prompt: {
-                        title: blogTitle,
-                        content: categoryItems,
-                        additionalBlogContent: blogAdditionalContent,
-                        aiInstructions: aiInstructions,
-                    }
-                })
-            });
-
-            const data = await response.json();
-
-
-            if (response.ok) {
-                // console.log("Ai respond ", data);
-                setGenerateRespond(data.output);
-                setDisplayModal(true); // Show modal when response is ready
-            } else {
-                console.error("error", data.error);
-            }
-        } catch (err) {
-            console.error("Network error", err)
-        } finally {
-            setBlogLoading(false)
-        }
-
-    }
-
-
-    return (
-        <section className="bg-gradient-to-bl from-gray-50 to-slate-600 relative">
-
-
+          {/* Step indicator */}
+          <div className="flex items-center gap-2 mb-8">
             <div
-                className="absolute inset-0 z-0 pointer-events-none"
-                style={{
-                    backgroundImage: `
-                repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-                repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-                radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
-                radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
-            `,
-                    backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
-                }}
+              className={`flex-1 h-1 rounded-full transition-colors duration-300 ${
+                step >= 1 ? "bg-primary-500" : "bg-white/10"
+              }`}
             />
+            <div
+              className={`flex-1 h-1 rounded-full transition-colors duration-300 ${
+                step >= 2 ? "bg-primary-500" : "bg-white/10"
+              }`}
+            />
+          </div>
 
-            <div className="absolute left-1/2 top-4 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
-                <NavBar />
+          {/* Success message */}
+          {saveMessage && (
+            <div
+              className={`mb-6 p-3 rounded-xl text-sm font-body ${
+                saveMessage.includes("success")
+                  ? "bg-success/10 text-success border border-success/20"
+                  : "bg-error/10 text-error border border-error/20"
+              }`}
+            >
+              {saveMessage}
             </div>
+          )}
 
-            <CheckLoginModal
-                isOpen={isUserLogin}
-                onClose={() => setIsUserLogin(false)}
-            />
+          {step === 1 ? (
+            /* ── Step 1: Title & Categories ─────────────── */
+            <div className="space-y-6">
+              <Input
+                label="Blog Title"
+                id="blog-title"
+                placeholder="Enter your blog title"
+                value={blogTitle}
+                onChange={(e) => setBlogTitle(e.target.value)}
+              />
 
-            <Loader
-                loading={blogLoading}
-            />
-
-            <ModalGenerate
-                aiRespond={generateRespond}
-                isOpen={displayModal}
-                onClose={() => setDisplayModal(false)}
-                onSave={handleSaveBlog}
-
-                formattedRespond={(res: AiRespond) => {
-                    setConclusionFormatted(res.conclusion)
-                    setIntroductionFormatted(res.introduction)
-                    setSectionFormatted(res.sections)
-                }}
-            />
-
-            <div className=" min-h-screen w-full flex justify-center items-center">
-
-                <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 shadow-lg rounded-lg 
-                p-8 w-[500px] max-w-2xl border-2 border-white mt-12 ml-4 mr-4 lg:mt-0 lg:ml-0 lg:mr-0
-                ">
-                    <h1 className=" text-center mb-6 text-white font-open
-                    
-                    text-2xl
-                    sm:text-2xl
-                    lg:text-4xl
-                    
-                    ">Generate your blog</h1>
-
-                    {/* Is both true? */}
-
-                    {nextStep ? (<>
-                        <AdditionalBlogSteps
-                            setNextStep={setNextStep}
-                            aiInstructions={aiInstructions}
-                            setAiBlogInstructions={setAiBlogInstructions}
-                            blogAdditionalContent={blogAdditionalContent}
-                            setBlogAdditionalContent={setBlogAdditionalContent}
-                            handlePrompt={handlePrompt}
-
-                        /></>) : (<>
-
-                            <form className="space-y-6"
-                                onSubmit={handlePrompt}
-
-                            >
-                                <div>
-                                    <label htmlFor="title" className="block text-sm font-medium text-white mb-2 font-open">
-                                        Blog Title
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="title"
-                                        name="title"
-                                        placeholder="Enter your blog title"
-                                        className="w-full px-4 py-2 border border-white rounded-md focus:outline-none text-white"
-                                        value={blogTitle}
-                                        onChange={(e) => setBlogTitle(e.target.value)}
-                                    />
-                                </div>
-
-
-                                {/* category content */}
-
-
-
-                                <label htmlFor="title" className="block text-sm font-medium text-white mb-2 font-open">
-                                    Blog filter
-                                </label>
-                                <div
-                                    className="flex w-full flex-wrap"
-                                >
-
-                                    {filterCategory.map((item, index) => (
-                                        // append to the second push and pop lmao
-                                        <div className="inline-block" key={index}>
-                                            <div
-                                                // add on hover animation later
-                                                className="flex items-center bg-stone-200 hover:bg-stone-500 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-md transition-all"
-                                                key={index}
-                                                onClick={() => handleCategory(index)}
-                                            >
-                                                <p className="px-1 sm:px-2 font-open font-semibold">
-                                                    {item}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Drop area */}
-
-                                <div
-                                    className="w-full min-h-[48px] border-dashed border-2 rounded-xl border-neutral-200 p-1 sm:p-2 md:p-4 flex flex-wrap gap-2 mt-2"
-                                >
-
-
-                                    {categoryItems.map((item, index) => (
-                                        <div
-                                            className="inline-block"
-                                            key={index}
-                                        >
-                                            <div className="flex items-center bg-stone-200 rounded-full border border-neutral-200 px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mr-1 mb-1 sm:mr-2 sm:mb-2 text-base font-work font-semibold transition-all">
-                                                <p className="">
-                                                    {item}
-                                                </p>
-
-                                                <button
-                                                    className="ml-2 text-black hover:bg-black hover:text-white rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-150 text-base sm:text-lg md:text-xl"
-                                                    aria-label="Remove"
-                                                    type="button"
-                                                    onClick={() => handleRemoveCategory(index)}
-                                                >
-                                                    <X size={16} />
-                                                </button>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="flex w-full justify-end mt-2">
-                                    {/* TODO TARNSITION INTO ENHANCEMENT SECTION */}
-                                    <button
-                                        type="button"
-                                        className="bg-[rgba(114,114,114,0.15)] border-white border-2 text-white px-2 py-2 rounded-md focus:outline-none
-                                                flex self-center hover:bg-[rgba(243,243,243,0.13)] hover:backdrop-blur-sm duration-300
-                                            "
-                                        onClick={() => {
-                                            if (!blogTitle) {
-                                                alert("Blog Title Required")
-                                            } else {
-                                                handleCheckUser()
-                                            }
-                                        }}
-                                    >
-                                        Next
-                                        <div className="">
-                                            <ArrowRight color="white" size={24} />
-                                        </div>
-                                    </button>
-                                </div>
-                            </form>
-
-
-                        </>)}
+              {/* Available categories */}
+              <div>
+                <label className="block text-sm font-medium text-base-300 mb-3 font-body">
+                  Categories
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {availableCategories.map((cat) => (
+                    <Badge
+                      key={cat}
+                      label={cat}
+                      variant="default"
+                      onClick={() => addCategory(cat)}
+                    />
+                  ))}
                 </div>
+              </div>
+
+              {/* Selected categories drop zone */}
+              {selectedCategories.length > 0 && (
+                <div className="min-h-[48px] border border-dashed border-white/10 rounded-xl p-3 flex flex-wrap gap-2">
+                  {selectedCategories.map((cat) => (
+                    <Badge
+                      key={cat}
+                      label={cat}
+                      variant="selected"
+                      removable
+                      onRemove={() => removeCategory(cat)}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <div className="flex justify-end">
+                <Button
+                  variant="secondary"
+                  disabled={!canProceed}
+                  onClick={() => setStep(2)}
+                >
+                  Next
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
-        </section>
-    )
+          ) : (
+            /* ── Step 2: Additional Details ─────────────── */
+            <form onSubmit={handleGenerate} className="space-y-6">
+              <Textarea
+                label="Additional Content"
+                id="additional-content"
+                placeholder="Extra context or content to include..."
+                rows={3}
+                value={additionalContent}
+                onChange={(e) => setAdditionalContent(e.target.value)}
+              />
+
+              <Textarea
+                label="AI Instructions"
+                id="ai-instructions"
+                placeholder="Specific instructions for the AI..."
+                rows={3}
+                value={aiInstructions}
+                onChange={(e) => setAiInstructions(e.target.value)}
+              />
+
+              <div className="flex justify-between">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setStep(1)}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Back
+                </Button>
+                <Button type="submit" variant="primary">
+                  Generate Blog
+                  <Sparkles className="w-4 h-4" />
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </PageWrapper>
+  );
 }

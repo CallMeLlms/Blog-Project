@@ -1,68 +1,92 @@
-"use client"
-import { useFormState } from "react-dom";
-import { login } from "./actions"; // Import the server action
-import { useActionState, useState } from "react";
+"use client";
 
-const initialState = {
-    message: "",
-};
+import { useState } from "react";
+import Link from "next/link";
+import { motion } from "motion/react";
+import PageWrapper from "@/app/components/ui/PageWrapper";
+import Input from "@/app/components/ui/Input";
+import Button from "@/app/components/ui/Button";
 
 export default function SignIn() {
-    const [state, formAction] = useActionState(login, initialState);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-bl from-gray-50 to-slate-600
-        ">
-                <div
-                    className="absolute inset-0 z-0 pointer-events-none"
-                    style={{
-                        backgroundImage: `
-                    repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-                    repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-                    radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
-                    radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
-                `,
-                        backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
-                    }}
-                />
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setMessage("Authentication is not yet connected. Coming soon!");
+  };
 
-           
-                <div className="bg-[rgba(255,255,255,0.09)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 
-                shadow-lg rounded-lg p-8 w-full max-w-md border-2 border-white
-                
-                ml-4 mr-4 lg:ml-0 lg:mr-0
-                ">
-                    <h2 className="text-2xl font-bold mb-6 text-center font-open text-white">Sign In</h2>
-                    {/* Error message display */}
-                    {state?.message && (
-                        <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">
-                            {state.message}
-                        </div>
-                    )}
-                    <form className="space-y-5" action={formAction}>
-                        <div>
-                            <label htmlFor="email" className="font-open block text-sm font-medium text-white">Email</label>
-                            <input
-                                type="email" id="email" name="email" required
-                                className="mt-1 block w-full px-4 py-2 border font-open border-white rounded-md text-white focus:outline-none" />
-                        </div>
-                        <div>
-                            <label htmlFor="password" className="block text-sm font-open font-medium text-white">Password</label>
-                            <input type="password" id="password" name="password" required
-                                className="mt-1 block w-full px-4 py-2 border border-white font-open rounded-md text-white focus:outline-none" />
-                        </div>
-                        <button type="submit" className="w-full font-open bg-[rgba(53,53,53,0.13)] bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0 border-white border-2 text-white py-2 rounded-md
-                        hover:bg-[rgba(194,194,194,0.25)] duration-300
-                        "
-                        >Sign In</button>
-                    </form>
+  return (
+    <PageWrapper showNav={false}>
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <motion.div
+          className="glass-card p-8 sm:p-10 w-full max-w-md"
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Header */}
+          <div className="text-center mb-8">
+            <Link
+              href="/"
+              className="font-heading font-bold text-xl text-base-100 hover:text-primary-400 transition-colors"
+            >
+              Bloggemi
+            </Link>
+            <h1 className="font-heading font-bold text-2xl text-base-100 mt-4">
+              Welcome back
+            </h1>
+            <p className="font-body text-sm text-base-400 mt-1">
+              Sign in to your account
+            </p>
+          </div>
 
-                    <p className="mt-6 text-center text-sm text-white">
-                        {"Don't have an account"}
-                        <a href="/login/signup" className="text-white hover:underline font-open font-medium"> Sign Up</a>
-                    </p>
-                </div>
+          {/* Message */}
+          {message && (
+            <div className="mb-6 p-3 rounded-xl text-sm font-body bg-primary-500/10 text-primary-300 border border-primary-500/20">
+              {message}
             </div>
-        )
-    }
+          )}
 
+          {/* Form */}
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <Input
+              label="Email"
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+
+            <Input
+              label="Password"
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <Button type="submit" variant="primary" className="w-full">
+              Sign In
+            </Button>
+          </form>
+
+          <p className="mt-6 text-center text-sm font-body text-base-400">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/login/signup"
+              className="text-primary-400 hover:text-primary-300 transition-colors font-medium"
+            >
+              Sign Up
+            </Link>
+          </p>
+        </motion.div>
+      </div>
+    </PageWrapper>
+  );
+}
